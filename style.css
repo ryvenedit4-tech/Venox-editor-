@@ -266,3 +266,20 @@ body.calm-mode *,body.calm-mode *:before,body.calm-mode *:after{scroll-behavior:
  .controls label{min-width:calc(50% - 8px)}
  .controls select{width:78px}
 }
+
+/* Keyframe motion panel — thumb-friendly controls */
+#motionTools{background:linear-gradient(145deg,#1b2032,#151827)!important;border:1px solid #55447c!important}
+#motionTools h3{color:#e6dcff}
+#motionTools>p{font-size:12px;line-height:1.45}
+#motionTools input[type=range]{width:100%;accent-color:#55d9ca;min-height:36px}
+#motionTools label{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:12px;color:#d4d8e6}
+#motionTools label span{color:#55d9ca;font-variant-numeric:tabular-nums;font-weight:800}
+#motionTools .motion-actions{display:grid;grid-template-columns:1.5fr 1fr;gap:9px;margin-top:14px}
+#motionTools .motion-actions button{min-height:46px;border-radius:13px;font-weight:750}
+#motionTools #addKeyframe{background:linear-gradient(135deg,#7c5be8,#5a45b0);color:white;border:0}
+#motionTools #keyframeStatus{padding:9px 11px;background:#0d1220;border-radius:9px;color:#aeb8ca}
+@media(max-width:600px){
+ #motionTools{flex-basis:92%!important;padding:17px!important}
+ #motionTools .motion-actions button{min-height:50px;font-size:13px}
+ #motionTools input[type=range]{height:38px}
+}
