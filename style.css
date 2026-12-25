@@ -135,3 +135,48 @@ body.calm-mode *,body.calm-mode *:before,body.calm-mode *:after{scroll-behavior:
 .editor-screen .transport button{min-height:42px}
 .editor-screen .editor-dock button:active{transform:scale(.96)}
 @media(max-width:600px){.editor-screen .timeline-scroll{min-height:34vh;padding-top:38px}.editor-screen .timeline-playhead{bottom:0}.editor-screen .timeline-ruler{left:10px;right:10px}}
+
+/* VENOX Pocket Comfort upgrade — touch-first layout */
+.editor-screen{min-height:100svh;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+.editor-screen button,.editor-screen label,.editor-screen input{touch-action:manipulation}
+.editor-screen button{ -webkit-tap-highlight-color:transparent }
+.editor-topbar{padding-top:env(safe-area-inset-top);height:calc(58px + env(safe-area-inset-top))}
+.editor-screen .stage{border-radius:0 0 14px 14px;overflow:hidden}
+.editor-screen .empty{max-width:330px;padding:22px 18px}
+.editor-screen .empty p{line-height:1.55}
+.editor-screen .transport{padding-left:clamp(12px,4vw,24px);padding-right:clamp(12px,4vw,24px)}
+.editor-screen .transport button{min-width:44px;min-height:44px;border-radius:14px}
+.editor-screen .transport .play-main{width:54px;height:54px;border-radius:18px;background:#28243d;color:#fff}
+.editor-screen .timeline{border-radius:16px 16px 0 0;overflow:hidden}
+.editor-screen .timeline .heading{position:sticky;top:0;z-index:5}
+.editor-screen .timeline-scroll{overscroll-behavior-x:contain;overscroll-behavior-y:contain;scrollbar-width:thin}
+.editor-screen .clip-lane{scrollbar-width:thin;scrollbar-color:#6550a9 #171b26}
+.editor-screen .clip-item{border-radius:10px;min-height:76px}
+.editor-screen .timeline-actions button{min-height:42px;padding:9px 13px}
+.editor-screen .controls{gap:8px 10px;padding:12px}
+.editor-screen .controls input{min-height:38px;font-size:14px}
+.editor-screen .controls button{min-height:38px}
+.editor-screen .tools section{border-radius:15px;margin:8px;padding:15px;background:#171b29;border:1px solid #2d3347}
+.editor-screen .tools input[type=range]{min-height:30px}
+.editor-dock{height:calc(76px + env(safe-area-inset-bottom));padding-bottom:calc(7px + env(safe-area-inset-bottom));padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+.editor-dock button{min-height:52px;border-radius:13px}
+.editor-dock button:focus-visible,.editor-screen button:focus-visible{outline:2px solid #bca7ff;outline-offset:2px}
+@media(max-width:600px){
+ .editor-screen .workspace{gap:0}
+ .editor-screen .preview-heading{padding:0 15px;height:34px}
+ .editor-screen .stage{width:100%;aspect-ratio:1/1;max-height:43svh}
+ .editor-screen .transport{height:58px}
+ .editor-screen .timeline-scroll{min-height:29svh;max-height:36svh;overflow:auto;padding-bottom:14px}
+ .editor-screen .timeline-playhead{bottom:8px}
+ .editor-screen .clip-lane{min-height:78px}
+ .editor-screen .audio-lane{min-height:48px}
+ .editor-screen .timeline-actions{position:sticky;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:9px 10px calc(9px + env(safe-area-inset-bottom));background:#151827f5;backdrop-filter:blur(12px)}
+ .editor-screen .timeline-actions button{min-width:0;padding:9px 4px;font-size:11px}
+ .editor-screen .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .editor-screen .controls label{display:flex;align-items:center;justify-content:space-between;gap:6px}
+ .editor-screen .controls input{width:74px}
+ .editor-screen .tools{padding:3px 0 12px}
+ .editor-screen .tools section{flex-basis:88%;min-height:200px}
+ .editor-dock button b{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){.editor-screen *, .editor-screen *:before,.editor-screen *:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
