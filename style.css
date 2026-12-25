@@ -1104,3 +1104,117 @@ body #homeScreen .nav-item.active{color:#8dffb4!important}
  #editorScreen .clip-lane{min-height:54px!important;height:54px!important}
  #editorScreen .clip-item{min-height:48px!important;height:48px!important}
 }
+
+
+/* VENOX STUDIO — full-frame preview and easier timeline on phones */
+@media(max-width:760px){
+ #editorScreen.editor-screen .workspace{
+  grid-template-rows:minmax(270px,1.12fr) minmax(235px,.88fr)!important;
+  gap:8px!important;
+  padding:7px 8px 5px!important;
+ }
+ #editorScreen .preview-panel{
+  min-height:270px!important;
+  height:100%!important;
+  display:flex!important;
+  flex-direction:column!important;
+ }
+ #editorScreen .stage{
+  flex:1 1 0!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  aspect-ratio:auto!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:hidden!important;
+  background:#020503!important;
+ }
+ #editorScreen .stage video,
+ #editorScreen .stage canvas{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+ }
+ #editorScreen .transport{
+  flex:0 0 42px!important;
+  height:42px!important;
+  min-height:42px!important;
+ }
+ #editorScreen .timeline{
+  min-height:235px!important;
+  height:100%!important;
+  max-height:none!important;
+  display:flex!important;
+  flex-direction:column!important;
+ }
+ #editorScreen .timeline-zoom{
+  display:flex!important;
+  flex:0 0 30px!important;
+  height:30px!important;
+  min-height:30px!important;
+  align-items:center!important;
+  gap:9px!important;
+  padding:2px 10px!important;
+  font-size:10px!important;
+ }
+ #editorScreen .timeline-zoom input{
+  flex:1 1 auto!important;
+  min-width:60px!important;
+  min-height:25px!important;
+  accent-color:#42ed91!important;
+ }
+ #editorScreen .timeline-scroll{
+  flex:1 1 0!important;
+  min-height:0!important;
+  max-height:none!important;
+  height:auto!important;
+  overflow:auto!important;
+  padding:27px 9px 10px!important;
+  -webkit-overflow-scrolling:touch!important;
+ }
+ #editorScreen .clip-lane{
+  height:62px!important;
+  min-height:62px!important;
+  align-items:center!important;
+  gap:5px!important;
+ }
+ #editorScreen .clip-item{
+  height:56px!important;
+  min-height:56px!important;
+  padding:4px 5px!important;
+  border-radius:9px!important;
+  font-size:10px!important;
+ }
+ #editorScreen .clip-item span{
+  max-width:calc(100% - 8px)!important;
+  font-size:10px!important;
+ }
+ #editorScreen .clip-item small{
+  font-size:9px!important;
+ }
+ #editorScreen .trim-handle{
+  width:14px!important;
+  min-width:14px!important;
+  border-radius:7px!important;
+ }
+ #editorScreen .audio-lane{
+  min-height:32px!important;
+  height:32px!important;
+ }
+}
+@media(max-width:760px) and (max-height:700px){
+ #editorScreen.editor-screen .workspace{
+  grid-template-rows:minmax(220px,1fr) minmax(210px,1fr)!important;
+ }
+ #editorScreen .preview-panel{min-height:220px!important}
+ #editorScreen .timeline{min-height:210px!important}
+ #editorScreen .clip-lane{height:54px!important;min-height:54px!important}
+ #editorScreen .clip-item{height:48px!important;min-height:48px!important}
+}
