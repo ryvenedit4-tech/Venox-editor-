@@ -1242,3 +1242,27 @@ body #homeScreen .nav-item.active{color:#8dffb4!important}
   pointer-events:none!important;
  }
 }
+
+/* Mobile performance: reduce layout/paint work while keeping editing responsive. */
+@media(max-width:760px){
+ #editorScreen .preview-panel,#editorScreen .timeline,#editorScreen .timeline-scroll{
+  contain:layout paint;
+ }
+ #editorScreen .stage canvas,#editorScreen .stage video{
+  backface-visibility:hidden;
+ }
+ #editorScreen .clip-item{
+  contain:layout paint;
+ }
+ #editorScreen .timeline-playhead{
+  will-change:left,transform;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ #editorScreen *,#editorScreen *::before,#editorScreen *::after{
+  scroll-behavior:auto!important;
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  transition-duration:.01ms!important;
+ }
+}
