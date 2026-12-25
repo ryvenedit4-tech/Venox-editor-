@@ -208,9 +208,9 @@ function openToolPanel(id){
  document.querySelectorAll('.editor-screen .tools section').forEach(section=>section.classList.toggle('tool-active',section===panel));
  panel.scrollIntoView({behavior:'smooth',block:'start'});
 }
-document.getElementById('dockAdd').addEventListener('click',()=>{openToolPanel('textTools');document.getElementById('videoInput2').click()});
+document.getElementById('dockAdd').addEventListener('click',()=>{openToolPanel('mediaTools');document.getElementById('videoInput2').click()});
 document.getElementById('dockAI').addEventListener('click',()=>showHomeNotice('AI tools are coming in a future update.'));
-document.getElementById('dockLibrary').addEventListener('click',()=>{openToolPanel(document.querySelector('.editor-screen .tools section').id||'textTools');document.getElementById('videoInput2').click()});
+document.getElementById('dockLibrary').addEventListener('click',()=>{openToolPanel('mediaTools');document.getElementById('videoInput2').click()});
 document.getElementById('restartAlt').addEventListener('click',()=>document.getElementById('restart').click());
 document.getElementById('dockText').addEventListener('click',()=>{openToolPanel('textTools');document.getElementById('overlay').focus({preventScroll:true})});
 document.getElementById('dockMotion').addEventListener('click',()=>{openToolPanel('motionTools');const p=document.getElementById('motionZoom');if(p)p.focus({preventScroll:true});});
