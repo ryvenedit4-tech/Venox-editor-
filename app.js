@@ -201,12 +201,18 @@ galleryFiles.forEach((file,index)=>{const url=URL.createObjectURL(file);galleryU
 document.getElementById('navHome').addEventListener('click',()=>{if(!profileView.hidden)closeProfile();else if(!projectsView.hidden)closeProjects();else backToHome()});
 
 
-/* Editor dock shortcuts */
-document.getElementById('dockAdd').addEventListener('click',()=>document.getElementById('videoInput2').click());
+/* Editor dock shortcuts: show one full-width tool panel at a time on phones */
+function openToolPanel(id){
+ const panel=document.getElementById(id);
+ if(!panel)return;
+ document.querySelectorAll('.editor-screen .tools section').forEach(section=>section.classList.toggle('tool-active',section===panel));
+ panel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.getElementById('dockAdd').addEventListener('click',()=>{openToolPanel('textTools');document.getElementById('videoInput2').click()});
 document.getElementById('dockAI').addEventListener('click',()=>showHomeNotice('AI tools are coming in a future update.'));
-document.getElementById('dockLibrary').addEventListener('click',()=>document.getElementById('videoInput2').click());
+document.getElementById('dockLibrary').addEventListener('click',()=>{openToolPanel(document.querySelector('.editor-screen .tools section').id||'textTools');document.getElementById('videoInput2').click()});
 document.getElementById('restartAlt').addEventListener('click',()=>document.getElementById('restart').click());
-document.getElementById('dockText').addEventListener('click',()=>{document.getElementById('textTools').scrollIntoView({behavior:'smooth',block:'nearest'});document.getElementById('overlay').focus()});
-document.getElementById('dockMotion').addEventListener('click',()=>{document.getElementById('motionTools').scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'});const p=document.getElementById('motionZoom');if(p)p.focus({preventScroll:true});});
-document.getElementById('dockAdjust').addEventListener('click',()=>document.getElementById('brightness').scrollIntoView({behavior:'smooth',block:'nearest'}));
+document.getElementById('dockText').addEventListener('click',()=>{openToolPanel('textTools');document.getElementById('overlay').focus({preventScroll:true})});
+document.getElementById('dockMotion').addEventListener('click',()=>{openToolPanel('motionTools');const p=document.getElementById('motionZoom');if(p)p.focus({preventScroll:true});});
+document.getElementById('dockAdjust').addEventListener('click',()=>openToolPanel('brightness').closest('section').id||openToolPanel('brightness'));
 document.getElementById('dockExport').addEventListener('click',()=>document.getElementById('exportBtn').click());
