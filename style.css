@@ -1285,3 +1285,17 @@ body #homeScreen .nav-item.active{color:#8dffb4!important}
  #editorScreen #timelinePlayhead::before{left:30px!important;width:4px!important}
  #editorScreen #timelinePlayhead span{left:32px!important}
 }
+
+
+/* Keyframe curve presets */
+#motionTools .curve-control{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#motionTools #motionCurve{min-width:132px;min-height:42px;padding:8px 10px;border:1px solid #276d55;border-radius:10px;background:#0b1713;color:#e8fff3}
+#motionTools .curve-preview{height:64px;margin:10px 0 4px;border:1px solid #24533e;border-radius:10px;background:linear-gradient(180deg,#0b1713,#101f19);position:relative;overflow:hidden}
+#motionTools .curve-preview:before{content:"";position:absolute;inset:8px;background:linear-gradient(90deg,transparent 49.5%,#315744 50%,transparent 50.5%),linear-gradient(0deg,transparent 49.5%,#315744 50%,transparent 50.5%);opacity:.7}
+#motionTools .curve-preview span{position:absolute;inset:9px;background: no-repeat center/100% 100%;clip-path:polygon(0 100%,100% 0,100% 5%,0 100%);border-bottom:2px solid #42e59a}
+#motionTools .curve-preview[data-curve="linear"] span{background:linear-gradient(135deg,transparent 49%,#42e59a 50%,#42e59a 52%,transparent 53%)}
+#motionTools .curve-preview[data-curve="easeIn"] span{background:radial-gradient(ellipse at 100% 0%,transparent 62%,#42e59a 63%,#42e59a 65%,transparent 66%)}
+#motionTools .curve-preview[data-curve="easeOut"] span{background:radial-gradient(ellipse at 0% 100%,transparent 62%,#42e59a 63%,#42e59a 65%,transparent 66%)}
+#motionTools .curve-preview[data-curve="easeInOut"] span{background:linear-gradient(135deg,transparent 48%,#42e59a 49%,#42e59a 52%,transparent 53%)}
+#motionTools .curve-preview[data-curve="hold"] span{background:linear-gradient(90deg,#42e59a 0 49%,transparent 50%)}
+@media(max-width:600px){#motionTools .curve-control{align-items:flex-start;flex-direction:column}#motionTools #motionCurve{width:100%}}
