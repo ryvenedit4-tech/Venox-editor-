@@ -306,3 +306,7 @@ body.calm-mode *,body.calm-mode *:before,body.calm-mode *:after{scroll-behavior:
  .editor-screen .tools section{flex-basis:94%!important;min-height:230px!important}
  #motionTools{scroll-margin:20px}
 }
+
+/* Playhead is positioned in the timeline coordinate space and follows playback */
+.editor-screen .timeline-scroll{position:relative!important}
+.editor-screen .timeline-playhead{z-index:6!important;pointer-events:none!important;transition:none!important}
