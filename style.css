@@ -1058,3 +1058,49 @@ body #homeScreen .nav-item.active{color:#8dffb4!important}
 .media-tools,
 #mediaInputs{display:none!important;visibility:hidden!important;max-height:0!important;height:0!important;overflow:hidden!important}
 #mediaInputs input[type="file"]{display:none!important}
+
+
+/* VENOX mobile editing fix: a real, finger-sized draggable playhead. */
+@media(max-width:760px){
+ #editorScreen .timeline-playhead{
+  width:34px!important;
+  margin-left:-16px!important;
+  background:transparent!important;
+  pointer-events:auto!important;
+  touch-action:none!important;
+  cursor:ew-resize!important;
+  z-index:20!important;
+ }
+ #editorScreen .timeline-playhead:after{
+  content:"";
+  position:absolute;
+  top:0;bottom:0;left:16px;width:2px;
+  background:#8dffb8;
+  box-shadow:0 0 7px #48ff9b,0 0 2px #fff;
+  border-radius:3px;
+  pointer-events:none;
+ }
+ #editorScreen .timeline-playhead:before{
+  left:10px!important;
+  width:14px!important;height:10px!important;
+  background:#a1ffc3!important;
+  filter:drop-shadow(0 1px 3px #0009);
+  z-index:2;
+ }
+ #editorScreen .timeline-playhead span{
+  left:16px!important;top:-25px!important;
+  transform:translateX(-50%)!important;
+  background:#b9ff64!important;color:#10200f!important;
+  border:1px solid #e4ffb2!important;
+  padding:5px 9px!important;border-radius:9px!important;
+  font-size:12px!important;font-weight:800!important;
+  box-shadow:0 3px 12px #0007!important;
+  pointer-events:none!important;
+ }
+ #editorScreen .timeline-scroll{touch-action:pan-x pan-y!important}
+ #editorScreen .timeline-ruler{touch-action:pan-y!important}
+ #editorScreen #keyframeTrack[hidden],
+ #editorScreen .track-label[hidden]{display:none!important}
+ #editorScreen .clip-lane{min-height:54px!important;height:54px!important}
+ #editorScreen .clip-item{min-height:48px!important;height:48px!important}
+}
