@@ -131,4 +131,5 @@ document.getElementById('dockAI').addEventListener('click',()=>showHomeNotice('A
 document.getElementById('dockLibrary').addEventListener('click',()=>document.getElementById('videoInput2').click());
 document.getElementById('restartAlt').addEventListener('click',()=>document.getElementById('restart').click());
 document.getElementById('dockText').addEventListener('click',()=>{document.getElementById('textTools').scrollIntoView({behavior:'smooth',block:'nearest'});document.getElementById('overlay').focus()});
+document.getElementById('dockMotion').addEventListener('click',()=>{document.getElementById('motionTools').scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'});const p=document.getElementById('motionZoom');if(p)p.focus({preventScroll:true});});
 document.getElementById('dockAdjust').addEventListener('click',()=>document.getElementById('brightness').scrollIntoView({behavior:'smooth',block:'nearest'}));
