@@ -593,3 +593,17 @@ body:has(.home-screen),.home-screen{background-image:radial-gradient(ellipse at 
  .home-tile{border-radius:18px!important}
  .editor-screen .editor-dock{background:#06110bf5!important;border-top:1px solid #34764d!important}
 }
+
+
+/* Clip selection action strip — touch-first editing */
+.editor-screen .clip-quick-tools{display:block;margin:8px 0 12px;padding:12px;border:1px solid #34764d;border-radius:14px;background:linear-gradient(145deg,#13271a,#09150e);box-shadow:0 8px 24px #0005}
+.editor-screen .clip-quick-tools[hidden]{display:none!important}
+.editor-screen .clip-quick-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;color:#edfff3;font-size:12px}
+.editor-screen .clip-quick-heading span{font-size:9px;letter-spacing:1.2px;color:#79eaa4;font-weight:800}
+.editor-screen .clip-quick-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.editor-screen .clip-quick-actions button,.editor-screen .quick-speed{min-height:44px;border:1px solid #34764d;border-radius:10px;background:#173322;color:#effff4;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:7px}
+.editor-screen .quick-speed{gap:6px;flex-direction:column;font-size:10px}
+.editor-screen .quick-speed select{max-width:100%;background:#08150d;color:#9bffc0;border:0;font-weight:900;font-size:13px}
+.editor-screen .clip-quick-actions #quickSplit{background:linear-gradient(120deg,#8dffb8,#39e58c);color:#04210f;border:0}
+.editor-screen .clip-quick-actions #quickDelete{color:#ffb4b4;border-color:#824343}
+@media(max-width:760px){.editor-screen .clip-quick-tools{margin:8px 0;padding:12px}.editor-screen .clip-quick-actions{grid-template-columns:repeat(3,minmax(0,1fr))}.editor-screen .clip-quick-actions button{min-height:48px;font-size:12px}}
