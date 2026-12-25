@@ -208,3 +208,46 @@ body.calm-mode *,body.calm-mode *:before,body.calm-mode *:after{scroll-behavior:
  .editor-screen #videoClip{min-height:92px}
  .editor-screen .timeline-playhead{left:50%}
 }
+
+/* Mobile-first editing ergonomics */
+@media(max-width:760px){
+ body{padding-bottom:0;overscroll-behavior-y:contain}
+ .editor-screen{min-height:100svh;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+ .editor-screen .topbar{position:sticky;top:0;z-index:30}
+ .editor-screen .workspace{padding:0 7px;gap:8px}
+ .editor-screen .preview-panel{border-radius:14px}
+ .editor-screen .stage{aspect-ratio:16/10;max-height:34svh;min-height:170px}
+ .editor-screen .transport{height:58px;gap:12px;padding:0 12px}
+ .editor-screen .transport button{min-width:44px;min-height:44px;border-radius:14px;font-size:17px}
+ .editor-screen .transport .play-main{min-width:52px;min-height:52px}
+ .editor-screen .timeline{border-radius:15px}
+ .editor-screen .timeline>.heading{position:sticky;top:56px;z-index:8;background:#141720}
+ .editor-screen .timeline-scroll{max-height:34svh;min-height:180px;padding:10px 9px 14px;overflow:auto;touch-action:pan-x pan-y;overscroll-behavior:contain}
+ .editor-screen .timeline-ruler{min-width:640px;width:640px;display:grid;grid-template-columns:repeat(6,1fr);justify-items:start;gap:0;margin-bottom:12px}
+ .editor-screen .timeline-ruler span{font-size:11px;padding-left:2px}
+ .editor-screen #videoClip{min-height:100px;padding:9px 6px 13px;gap:9px;touch-action:pan-x}
+ .editor-screen #videoClip .clip-item{flex:0 0 142px;width:142px;min-width:142px;height:82px;min-height:82px;border-radius:11px}
+ .editor-screen .clip-item .trim-handle{width:24px;min-width:24px;touch-action:none}
+ .editor-screen #audioClip{min-height:56px}
+ .editor-screen .timeline-actions{position:sticky;bottom:0;z-index:12;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:10px;background:#141720ed;backdrop-filter:blur(12px);border-top:1px solid #30364a}
+ .editor-screen .timeline-actions button{min-width:0;min-height:46px;padding:8px 3px;border-radius:12px;font-size:12px}
+ .editor-screen .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:12px}
+ .editor-screen .controls label{display:flex;align-items:center;justify-content:space-between;font-size:12px}
+ .editor-screen .controls input{width:76px;min-height:40px;font-size:16px}
+ .editor-screen .controls button{min-height:42px;font-size:12px}
+ .editor-screen #seek{height:30px;width:calc(100% - 28px);margin:10px 14px 14px;accent-color:#55d9ca;touch-action:pan-x}
+ .editor-screen .tools{display:flex;gap:0;scroll-snap-type:x mandatory}
+ .editor-screen .tools section{flex:0 0 88%;min-height:220px;padding:16px;scroll-snap-align:start}
+ .editor-screen .tools input[type=range]{height:32px}
+ .editor-screen .tools input:not([type=range]){min-height:44px;font-size:16px}
+ .editor-screen .editor-dock{position:fixed;left:0;right:0;bottom:0;z-index:40;height:calc(72px + env(safe-area-inset-bottom));padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:#10131df2;border-top:1px solid #30364a;backdrop-filter:blur(16px)}
+ .editor-screen .editor-dock button{flex:1;min-width:0;min-height:54px;gap:4px}
+ .editor-screen .editor-dock button span{font-size:20px}
+ .editor-screen .editor-dock button b{font-size:10px}
+}
+@media(max-width:380px){
+ .editor-screen .transport{gap:7px;padding:0 8px}
+ .editor-screen .transport span{font-size:11px}
+ .editor-screen #videoClip .clip-item{flex-basis:128px;width:128px;min-width:128px}
+ .editor-screen .timeline-actions button{font-size:11px}
+}
