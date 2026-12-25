@@ -121,3 +121,17 @@ body.calm-mode *,body.calm-mode *:before,body.calm-mode *:after{scroll-behavior:
 .editor-dock #dockAdd b{color:#37e7a2}
 @media(min-width:761px){.editor-screen .workspace{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(270px,.8fr);grid-template-areas:"preview tools" "timeline tools";padding:0 12px;gap:12px}.editor-screen .preview-panel{grid-area:preview}.editor-screen .timeline{grid-area:timeline}.editor-screen .tools{grid-area:tools;display:block;max-height:calc(100vh - 82px);overflow:auto}.editor-dock{display:none}.editor-screen .stage{aspect-ratio:16/9;max-height:none}.editor-screen .timeline-scroll{min-height:0}}
 @media(max-width:600px){.editor-screen .stage{width:min(100%,520px);max-height:52vh}.editor-screen .timeline-scroll{min-height:31vh}.editor-screen .timeline-actions button{font-size:11px}.editor-screen .tools section{flex-basis:88%}}
+
+/* Nova-inspired timeline ruler and centered playhead */
+.editor-screen .timeline-scroll{position:relative;padding-top:38px;min-height:34vh}
+.editor-screen .timeline-ruler{position:absolute;top:8px;left:12px;right:12px;height:24px;display:flex;justify-content:space-between;align-items:flex-start;color:#737b90;font-size:9px;font-variant-numeric:tabular-nums;border-top:1px solid #34394b;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(4% - 1px),#303548 calc(4% - 1px),#303548 4%)}
+.editor-screen .timeline-ruler span{padding-top:5px}
+.editor-screen .timeline-playhead{position:absolute;z-index:4;top:30px;bottom:0;left:50%;width:2px;background:#ff4e58;pointer-events:none;box-shadow:0 0 7px #ff4e5855}
+.editor-screen .timeline-playhead:before{content:"";position:absolute;top:-3px;left:-5px;width:12px;height:8px;background:#ff4e58;clip-path:polygon(0 0,100% 0,50% 100%)}
+.editor-screen .timeline-playhead span{position:absolute;top:-25px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#171b2a;color:#fff;padding:3px 8px;border-radius:5px;font-size:11px;font-weight:750;font-variant-numeric:tabular-nums}
+.editor-screen .timeline-scroll .track-label:first-of-type{margin-top:5px}
+.editor-screen .timeline-scroll .clip-lane{position:relative;z-index:1}
+.editor-screen .preview-heading{letter-spacing:1.2px}
+.editor-screen .transport button{min-height:42px}
+.editor-screen .editor-dock button:active{transform:scale(.96)}
+@media(max-width:600px){.editor-screen .timeline-scroll{min-height:34vh;padding-top:38px}.editor-screen .timeline-playhead{bottom:0}.editor-screen .timeline-ruler{left:10px;right:10px}}
