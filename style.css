@@ -607,3 +607,54 @@ body:has(.home-screen),.home-screen{background-image:radial-gradient(ellipse at 
 .editor-screen .clip-quick-actions #quickSplit{background:linear-gradient(120deg,#8dffb8,#39e58c);color:#04210f;border:0}
 .editor-screen .clip-quick-actions #quickDelete{color:#ffb4b4;border-color:#824343}
 @media(max-width:760px){.editor-screen .clip-quick-tools{margin:8px 0;padding:12px}.editor-screen .clip-quick-actions{grid-template-columns:repeat(3,minmax(0,1fr))}.editor-screen .clip-quick-actions button{min-height:48px;font-size:12px}}
+
+
+/* VENOX GREEN STUDIO — full visual refresh */
+:root{color-scheme:dark;--venox-green:#35f18b;--venox-deep:#06140b;--venox-panel:#102719;--venox-line:#2b8050}
+body,.editor-screen{background:#06140b!important;color:#effff4!important}
+.editor-screen{background-image:radial-gradient(ellipse at 50% -10%,#1a8e4a55,transparent 48%),linear-gradient(180deg,#07170d,#030a06)!important}
+.editor-screen .topbar,.editor-screen .panel,.editor-screen .preview-panel,.editor-screen .timeline,.editor-screen .tools{background:linear-gradient(145deg,#132d1d,#09170e)!important;border:1px solid #286440!important;box-shadow:0 12px 32px #0007,0 0 24px #21dc7620!important;border-radius:18px!important}
+.editor-screen .topbar{border-radius:0 0 18px 18px!important;border-top:0!important}
+.editor-screen .heading{color:#8cffb5!important;letter-spacing:1.6px!important;font-weight:900!important}
+.editor-screen .stage{background:radial-gradient(ellipse at 50% 40%,#1d6036,#050e08 75%)!important;border:1px solid #347e4c!important;border-radius:15px!important;overflow:hidden!important}
+.editor-screen .transport button,.editor-screen .timeline-actions button,.editor-screen .controls button,.editor-screen .ghost{background:linear-gradient(145deg,#1b422a,#102618)!important;border:1px solid #347b4c!important;color:#eafff0!important;border-radius:11px!important;font-weight:850!important}
+.editor-screen .transport .play-main,.editor-screen .primary,.editor-screen .timeline-actions #splitClip,.editor-screen #quickSplit{background:linear-gradient(120deg,#a4ffc5,#45f28e 52%,#16b95e)!important;color:#03200e!important;border:1px solid #b5ffd0!important;box-shadow:0 6px 22px #35f18b44!important}
+.editor-screen #videoClip{padding:10px 4px 14px!important;gap:4px!important}
+.editor-screen #videoClip .clip-item{background:linear-gradient(135deg,#087a40,#16c96a 54%,#73ffad)!important;border:2px solid #70f8a0!important;border-radius:12px!important;color:#03200e!important;box-shadow:inset 0 0 0 1px #d1ffe055,0 6px 14px #0005!important;transition:filter .15s,transform .15s,outline .15s!important;cursor:pointer!important;touch-action:manipulation!important}
+.editor-screen #videoClip .clip-item:active{filter:brightness(1.2)!important;transform:scale(.985)!important}
+.editor-screen #videoClip .clip-item.active{outline:3px solid #c1ffd5!important;outline-offset:2px!important;box-shadow:0 0 0 5px #35f18b30,0 0 22px #35f18b66!important}
+.editor-screen #videoClip .clip-item span,.editor-screen #videoClip .clip-item small,.editor-screen #videoClip .clip-item b{background:#032411eF!important;color:#eafff0!important;border:1px solid #75f6a455!important}
+.editor-screen #videoClip .clip-item .trim-handle{background:linear-gradient(180deg,#c1ffd5,#35dc7c)!important;border:2px solid #e8fff0!important;border-radius:9px!important;box-shadow:0 0 12px #35f18b88!important}
+.editor-screen .timeline-scroll{background:#07150c!important;border:1px solid #28593a!important;border-radius:14px!important;padding:10px!important}
+.editor-screen .timeline-ruler{border-color:#347e4c!important}
+.editor-screen .timeline-ruler span,.editor-screen .track-label{color:#a7d8b7!important;font-weight:800!important;letter-spacing:1px!important}
+.editor-screen .keyframe-track{background:linear-gradient(90deg,#123b22,#0b1c11)!important;border:1px solid #347e4c!important;border-radius:10px!important}
+.editor-screen .keyframe-marker{color:#a4ffc5!important;text-shadow:0 0 9px #35f18b!important}
+.editor-screen .clip-quick-tools{background:linear-gradient(125deg,#17472a,#0c1c11 75%)!important;border:1px solid #54df83!important;border-radius:16px!important;padding:14px!important;box-shadow:0 10px 28px #0006,0 0 24px #35f18b22!important}
+.editor-screen .clip-quick-heading{font-size:14px!important;color:#f1fff5!important}
+.editor-screen .clip-quick-heading span{color:#8dffb4!important}
+.editor-screen .clip-quick-actions button,.editor-screen .quick-speed{background:linear-gradient(145deg,#204a2d,#102619)!important;border:1px solid #3b8c55!important;color:#effff4!important;border-radius:12px!important}
+.editor-screen .clip-quick-actions #quickSplit{background:linear-gradient(120deg,#a4ffc5,#35e783)!important;color:#04210f!important}
+.editor-screen .clip-quick-actions #quickDelete{background:#421c1c!important;color:#ffc1c1!important;border-color:#a34c4c!important}
+.editor-screen .tools section.tool-active{background:linear-gradient(145deg,#17442a,#0a1a10)!important;border:1px solid #3c9259!important;border-radius:15px!important;padding:18px!important;box-shadow:inset 0 0 30px #35f18b0c!important}
+.editor-screen .tools section h3{color:#a3ffc3!important;font-size:19px!important;font-weight:900!important}
+.editor-screen .tools section input:not([type=range]),.editor-screen .tools section select,.editor-screen .quick-speed select{background:#06150b!important;color:#eafff0!important;border:1px solid #3b8051!important;border-radius:12px!important}
+.editor-screen input[type=range]{accent-color:#42f58d!important}
+.editor-screen .editor-dock{background:#041009f5!important;border-top:1px solid #347e4c!important;box-shadow:0 -10px 30px #0009!important;backdrop-filter:blur(20px)!important}
+.editor-screen .editor-dock button{color:#a7cbb2!important;border-radius:13px!important}
+.editor-screen .editor-dock button.dock-active{background:linear-gradient(145deg,#1c5631,#12351f)!important;color:#9dffc0!important;box-shadow:inset 0 0 0 1px #62ed91!important}
+.editor-screen .editor-dock #dockExport{background:linear-gradient(120deg,#a4ffc5,#35e783)!important;color:#03200e!important}
+@media(max-width:760px){
+ .editor-screen .workspace{gap:12px!important;padding:8px 10px 120px!important}
+ .editor-screen .preview-panel,.editor-screen .timeline,.editor-screen .tools{border-radius:18px!important}
+ .editor-screen .stage{max-height:34svh!important;min-height:180px!important}
+ .editor-screen .timeline-scroll{height:clamp(190px,29svh,255px)!important;padding:10px!important}
+ .editor-screen .clip-quick-tools{position:relative!important;margin:10px 0 14px!important}
+ .editor-screen .clip-quick-actions{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+ .editor-screen .clip-quick-actions button,.editor-screen .quick-speed{min-height:52px!important;font-size:13px!important}
+ .editor-screen .timeline-actions{grid-template-columns:repeat(3,minmax(0,1fr))!important;padding:10px!important;gap:8px!important}
+ .editor-screen .timeline-actions button{min-height:48px!important;font-size:13px!important}
+ .editor-screen .editor-dock{overflow-x:auto!important;justify-content:flex-start!important;gap:5px!important;padding-left:7px!important;padding-right:7px!important}
+ .editor-screen .editor-dock button{flex:0 0 64px!important;min-width:64px!important}
+ .editor-screen .tools{margin-bottom:20px!important}
+}
