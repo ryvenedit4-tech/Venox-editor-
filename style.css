@@ -343,3 +343,10 @@ body.calm-mode *,body.calm-mode *:before,body.calm-mode *:after{scroll-behavior:
  .editor-screen #dockExport{color:#fff!important;background:linear-gradient(135deg,#8966ef,#6047bd)!important}
  .editor-screen .timeline{padding-bottom:calc(18px + env(safe-area-inset-bottom))!important}
 }
+
+@media(max-width:600px){
+ .editor-screen .editor-dock{overflow-x:hidden!important;justify-content:space-between!important;gap:2px!important;padding-left:5px!important;padding-right:5px!important}
+ .editor-screen .editor-dock button{flex:1 1 0!important;min-width:0!important;padding:4px 1px!important;gap:3px!important}
+ .editor-screen .editor-dock button span{font-size:18px!important;line-height:20px!important}
+ .editor-screen .editor-dock button b{font-size:8px!important;white-space:nowrap!important}
+}
