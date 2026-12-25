@@ -745,3 +745,28 @@ body #homeScreen .nav-item.active{color:#8dffb4!important}
 .editor-screen .clip-context-dock #ctxSplit span{color:#03200e!important}
 .editor-screen .clip-context-dock #ctxDelete{color:#ffc1c1!important}
 @media(max-width:760px){.editor-screen .clip-context-dock{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:50!important;padding:9px 8px max(9px,env(safe-area-inset-bottom))!important;background:#041009f5!important;border-top:1px solid #347e4c!important;box-shadow:0 -10px 30px #0009!important;backdrop-filter:blur(20px)!important}.editor-screen .clip-context-dock button{flex-basis:64px!important;min-width:64px!important}}
+
+
+/* Keep every selected-clip action visible together in one single row */
+@media(max-width:760px){
+ .editor-screen .clip-context-dock{
+  display:grid!important;
+  grid-template-columns:repeat(8,minmax(0,1fr))!important;
+  overflow:visible!important;
+  justify-content:stretch!important;
+  gap:2px!important;
+  padding-left:4px!important;
+  padding-right:4px!important;
+ }
+ .editor-screen .clip-context-dock button{
+  flex:initial!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:54px!important;
+  padding:4px 1px!important;
+  gap:3px!important;
+  border-radius:8px!important;
+ }
+ .editor-screen .clip-context-dock button span{font-size:16px!important;line-height:17px!important}
+ .editor-screen .clip-context-dock button b{font-size:8px!important;letter-spacing:-.2px!important}
+}
