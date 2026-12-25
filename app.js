@@ -64,4 +64,4 @@ document.getElementById('profileBack').addEventListener('click',closeProfile);
 document.getElementById('saveProfile').addEventListener('click',()=>{const data={name:profileName.value.trim().slice(0,24),bio:profileBio.value.trim().slice(0,100)};try{localStorage.setItem('venox-profile',JSON.stringify(data));updateProfileUI();document.getElementById('profileSaveNote').textContent='Gespeichert ♡ Deine Angaben bleiben auf diesem Gerät.'}catch(e){document.getElementById('profileSaveNote').textContent='Speichern ist in diesem Browser nicht verfügbar.'}});
 document.getElementById('calmMode').addEventListener('change',e=>{try{localStorage.setItem('venox-calm-mode',e.target.checked?'1':'0')}catch(err){}document.body.classList.toggle('calm-mode',e.target.checked)});
 
-document.getElementById('navHome').addEventListener('click',backToHome);
+document.getElementById('navHome').addEventListener('click',()=>{if(!profileView.hidden)closeProfile();else backToHome()});
