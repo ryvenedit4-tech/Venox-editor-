@@ -303,7 +303,7 @@ function openToolPanel(id){
  // Keep the mobile editor in place: changing tool panels never scrolls the page vertically.
 }
 closeToolPanel();
-document.getElementById('dockAdd').addEventListener('click',()=>{openToolPanel('mediaTools');document.getElementById('videoInput2').click()});
+document.getElementById('dockAdd').addEventListener('click',()=>{closeToolPanel();document.getElementById('videoInput2').click()});
 document.getElementById('dockAI').addEventListener('click',()=>openToolPanel('adjustTools'));
 document.getElementById('dockLibrary').addEventListener('click',()=>{openToolPanel('mediaTools');document.getElementById('videoInput2').click()});
 document.getElementById('restartAlt').addEventListener('click',()=>document.getElementById('restart').click());
