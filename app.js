@@ -20,7 +20,7 @@ function loadAt(t){let p=at(t);if(!p)return;selected=p.i;let q=clips[p.i],change
 function importVideos(files){
  const chosen=Array.from(files||[]);
  const valid=chosen.filter(file=>file.type.startsWith('video/')||/\.(mp4|m4v|mov|webm|3gp|mkv|avi)$/i.test(file.name||''));
- if(!valid.length){showHomeNotice(chosen.length?'Diese Datei wird nicht als Video erkannt. Bitte MP4 oder MOV wählen.':'Bitte zuerst ein Video auswählen.');return}
+ if(!valid.length){showHomeNotice(chosen.length?'This file is not recognized as a video. Please choose MP4 or MOV.':'Please choose a video first.');return}
  valid.forEach(file=>{
   const url=URL.createObjectURL(file),q={id:++serial,name:file.name||'Video',url,start:0,end:0,duration:0};
   clips.push(q);
@@ -32,12 +32,12 @@ function importVideos(files){
    probe.onseeked=snap;
    try{probe.currentTime=Math.min(.3,Math.max(0,probe.duration-.1))}catch(e){snap()}
    if(!v.dataset.clip){playhead=0;selected=clips.indexOf(q);loadAt(0)}
-   $('status').textContent='VIDEO GELADEN';render();
+   $('status').textContent='VIDEO LOADED';render();
   };
   probe.onerror=()=>{
    clips=clips.filter(item=>item.id!==q.id);URL.revokeObjectURL(url);
-   $('status').textContent='IMPORT FEHLGESCHLAGEN';render();
-   showHomeNotice('Video konnte nicht gelesen werden. Bitte MP4/H.264 oder ein anderes Video testen.');
+   $('status').textContent='IMPORT FAILED';render();
+   showHomeNotice('The video could not be read. Please try MP4/H.264 or another video.');
   };
  });
 }
@@ -68,8 +68,8 @@ document.getElementById('backHome').addEventListener('click',backToHome);
 document.getElementById('emptyProject').addEventListener('click',openProjects);
 document.getElementById('projectsTile').addEventListener('click',openProjects);
 document.getElementById('navProjects').addEventListener('click',openProjects);
-document.getElementById('aiTile').addEventListener('click',()=>showHomeNotice('AI Lab ist noch in Entwicklung.'));
-document.getElementById('navPresets').addEventListener('click',()=>showHomeNotice('Presets sind noch in Entwicklung.'));
+document.getElementById('aiTile').addEventListener('click',()=>showHomeNotice('AI Lab is still in development.'));
+document.getElementById('navPresets').addEventListener('click',()=>showHomeNotice('Presets are still in development.'));
 
 const profileView=document.getElementById('profileView');
 const homeContent=document.querySelector('.home-content');
@@ -79,13 +79,13 @@ const profileAvatar=document.getElementById('profileAvatarButton');
 const profileAvatarLarge=document.getElementById('profileAvatarLarge');
 const profileGreeting=document.getElementById('profileGreeting');
 function readProfile(){try{return JSON.parse(localStorage.getItem('venox-profile')||'{}')}catch(e){return {}}}
-function updateProfileUI(){const data=readProfile(),name=(data.name||'').trim(),letter=(name||'C').charAt(0).toUpperCase();profileName.value=data.name||'';profileBio.value=data.bio||'';profileAvatar.textContent=letter;profileAvatarLarge.textContent=letter;profileGreeting.textContent='Hallo, '+(name||'Creator')+' ✨';document.getElementById('calmMode').checked=localStorage.getItem('venox-calm-mode')==='1';document.body.classList.toggle('calm-mode',document.getElementById('calmMode').checked)}
+function updateProfileUI(){const data=readProfile(),name=(data.name||'').trim(),letter=(name||'C').charAt(0).toUpperCase();profileName.value=data.name||'';profileBio.value=data.bio||'';profileAvatar.textContent=letter;profileAvatarLarge.textContent=letter;profileGreeting.textContent='Hello, '+(name||'Creator')+' ✨';document.getElementById('calmMode').checked=localStorage.getItem('venox-calm-mode')==='1';document.body.classList.toggle('calm-mode',document.getElementById('calmMode').checked)}
 function openProfile(){homeContent.hidden=true;profileView.hidden=false;document.querySelectorAll('.nav-item').forEach(el=>el.classList.toggle('active',el.id==='navProfile'));updateProfileUI();window.scrollTo(0,0)}
 function closeProfile(){profileView.hidden=true;homeContent.hidden=false;document.querySelectorAll('.nav-item').forEach(el=>el.classList.toggle('active',el.id==='navHome'));window.scrollTo(0,0)}
 document.getElementById('navProfile').addEventListener('click',openProfile);
 document.getElementById('profileAvatarButton').addEventListener('click',openProfile);
 document.getElementById('profileBack').addEventListener('click',closeProfile);
-document.getElementById('saveProfile').addEventListener('click',()=>{const data={name:profileName.value.trim().slice(0,24),bio:profileBio.value.trim().slice(0,100)};try{localStorage.setItem('venox-profile',JSON.stringify(data));updateProfileUI();document.getElementById('profileSaveNote').textContent='Gespeichert ♡ Deine Angaben bleiben auf diesem Gerät.'}catch(e){document.getElementById('profileSaveNote').textContent='Speichern ist in diesem Browser nicht verfügbar.'}});
+document.getElementById('saveProfile').addEventListener('click',()=>{const data={name:profileName.value.trim().slice(0,24),bio:profileBio.value.trim().slice(0,100)};try{localStorage.setItem('venox-profile',JSON.stringify(data));updateProfileUI();document.getElementById('profileSaveNote').textContent='Saved ♡ Your details stay on this device.'}catch(e){document.getElementById('profileSaveNote').textContent='Saving is not available in this browser.'}});
 document.getElementById('calmMode').addEventListener('change',e=>{try{localStorage.setItem('venox-calm-mode',e.target.checked?'1':'0')}catch(err){}document.body.classList.toggle('calm-mode',e.target.checked)});
 
 
@@ -99,14 +99,14 @@ function openProjects(){homeContent.hidden=true;profileView.hidden=true;projects
 function closeProjects(){projectsView.hidden=true;homeContent.hidden=false;document.querySelectorAll('.nav-item').forEach(el=>el.classList.toggle('active',el.id==='navHome'));window.scrollTo(0,0)}
 document.getElementById('projectsBack').addEventListener('click',closeProjects);
 galleryInput.addEventListener('change',()=>{const added=Array.from(galleryInput.files||[]).filter(file=>file.type.startsWith('video/')||/\.(mp4|m4v|mov|webm|3gp|mkv|avi)$/i.test(file.name||''));const known=new Set(galleryFiles.map(file=>file.name+'|'+file.size+'|'+file.lastModified));added.forEach(file=>{const key=file.name+'|'+file.size+'|'+file.lastModified;if(!known.has(key)){galleryFiles.push(file);known.add(key)}});galleryInput.value='';renderGallery()});
-function renderGallery(){galleryList.innerHTML='';galleryCount.textContent=galleryFiles.length+' VIDEOS';if(!galleryFiles.length){galleryList.innerHTML='<div class="gallery-empty"><span>▧</span><b>Noch keine Videos ausgewählt</b><small>Tippe oben und wähle Videos aus deiner Galerie oder deinen Dateien.</small></div>';return}
+function renderGallery(){galleryList.innerHTML='';galleryCount.textContent=galleryFiles.length+' VIDEOS';if(!galleryFiles.length){galleryList.innerHTML='<div class="gallery-empty"><span>▧</span><b>No videos selected yet</b><small>Tap above to choose videos from your gallery or files.</small></div>';return}
 galleryFiles.forEach((file,index)=>{const url=URL.createObjectURL(file);galleryUrls.push(url);const card=document.createElement('button');card.type='button';card.className='gallery-card';const thumb=document.createElement('div');thumb.className='gallery-thumb';thumb.textContent='▶';const meta=document.createElement('div');meta.className='gallery-meta';const name=document.createElement('b');name.textContent=file.name;const info=document.createElement('small');info.textContent=(file.size/1048576).toFixed(1)+' MB · '+(file.type||'Video');meta.append(name,info);card.append(thumb,meta);const probe=document.createElement('video');probe.muted=true;probe.preload='metadata';probe.src=url;probe.onloadedmetadata=()=>{try{probe.currentTime=Math.min(.25,Math.max(0,probe.duration-.1))}catch(e){}};probe.onseeked=()=>{try{const canvas=document.createElement('canvas');canvas.width=240;canvas.height=135;canvas.getContext('2d').drawImage(probe,0,0,240,135);thumb.style.backgroundImage='url('+canvas.toDataURL('image/jpeg',.65)+')';thumb.textContent=''}catch(e){}};card.addEventListener('click',()=>{const fileToOpen=galleryFiles[index];homeScreen.hidden=true;projectsView.hidden=true;editorScreen.hidden=false;window.scrollTo(0,0);importVideos([fileToOpen]);});galleryList.appendChild(card)})}
 document.getElementById('navHome').addEventListener('click',()=>{if(!profileView.hidden)closeProfile();else if(!projectsView.hidden)closeProjects();else backToHome()});
 
 
 /* Editor dock shortcuts */
 document.getElementById('dockAdd').addEventListener('click',()=>document.getElementById('videoInput2').click());
-document.getElementById('dockAI').addEventListener('click',()=>showHomeNotice('AI-Werkzeuge kommen in einem späteren Update.'));
+document.getElementById('dockAI').addEventListener('click',()=>showHomeNotice('AI tools are coming in a future update.'));
 document.getElementById('dockLibrary').addEventListener('click',()=>document.getElementById('videoInput2').click());
 document.getElementById('restartAlt').addEventListener('click',()=>document.getElementById('restart').click());
 document.getElementById('dockText').addEventListener('click',()=>{document.getElementById('textTools').scrollIntoView({behavior:'smooth',block:'nearest'});document.getElementById('overlay').focus()});
