@@ -59,6 +59,7 @@ function renderKeyframeTrack(){
   pixelOffset+=w;timeOffset+=q.end-q.start;width+=w;
  });
  track.style.width=Math.max(width,$('timelineScroll').clientWidth-24)+'px';
+ const emptyTrack=track.children.length===0;track.hidden=emptyTrack;if(track.previousElementSibling?.classList.contains('track-label'))track.previousElementSibling.hidden=emptyTrack;
 }
 
 function filters(){return 'brightness('+$('brightness').value+'%) contrast('+$('contrast').value+'%) saturate('+$('saturation').value+'%) blur('+$('blur').value+'px)'}
