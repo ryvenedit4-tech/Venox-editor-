@@ -150,19 +150,19 @@ $('audioInput').onchange=e=>{let f=e.target.files[0];if(!f)return;if(audioUrl)UR
 function stop(){playing=false;cancelAnimationFrame(raf);v.pause();if(audio)audio.pause();$('play').textContent='▶'}
 function tick(){if(!playing)return;let now=performance.now();playhead+=(now-last)/1000;last=now;if(playhead>=total()){playhead=total();stop();loadAt(Math.max(0,playhead-.01));draw();return}let p=at(playhead);if(p){let q=clips[p.i];if(v.dataset.clip!==String(q.id))loadAt(playhead);else{let target=q.start+p.offset;v.playbackRate=q.speed||+$('clipSpeed').value||1;if(v.paused)v.play().catch(()=>{});if(Math.abs(v.currentTime-target)>.5)v.currentTime=target;}}if(audio&&Math.abs(audio.currentTime-playhead)>.7)audio.currentTime=playhead;draw();raf=requestAnimationFrame(tick)}
 function currentClipOffset(){const p=at(playhead);return p?{q:clips[p.i],t:p.offset}:null}
-function syncMotionControls(){const p=currentClipOffset();if(!p)return;const q=p.q,keys=q.keyframes||[];const k=keys.find(z=>Math.abs(z.t-p.t)<.06);const m=motionAt(q,p.t);$('motionZoom').value=Math.round(m.zoom);$('motionX').value=Math.round(m.x);$('motionZoomVal').textContent=Math.round(m.zoom)+'%';$('motionXVal').textContent=Math.round(m.x);$('keyframeStatus').textContent=keys.length?keys.length+' keyframe(s) · '+fmt(p.t):'No keyframes yet'}
+function syncMotionControls(){const p=currentClipOffset();if(!p)return;const q=p.q,keys=q.keyframes||[];const k=keys.filter(z=>z.t<=p.t+.001).pop()||keys[0];const m=motionAt(q,p.t);$('motionZoom').value=Math.round(m.zoom);$('motionX').value=Math.round(m.x);$('motionZoomVal').textContent=Math.round(m.zoom)+'%';$('motionXVal').textContent=Math.round(m.x);if($('motionCurve'))$('motionCurve').value=k?.curve||'linear';if($('curvePreview'))$('curvePreview').dataset.curve=k?.curve||'linear';$('keyframeStatus').textContent=keys.length?keys.length+' keyframe(s) · '+fmt(p.t):'No keyframes yet'}
 function motionAt(q,t){
  const keys=q.keyframes||[];
  if(!keys.length)return q.motion||{zoom:100,x:0};
  if(t<=keys[0].t)return {zoom:keys[0].zoom,x:keys[0].x};
  if(t>=keys[keys.length-1].t)return {zoom:keys[keys.length-1].zoom,x:keys[keys.length-1].x};
- for(let i=0;i<keys.length-1;i++){const a=keys[i],b=keys[i+1];if(t>=a.t&&t<=b.t){const f=(t-a.t)/Math.max(.0001,b.t-a.t);return {zoom:a.zoom+(b.zoom-a.zoom)*f,x:a.x+(b.x-a.x)*f}}}
+ for(let i=0;i<keys.length-1;i++){const a=keys[i],b=keys[i+1];if(t>=a.t&&t<=b.t){let f=(t-a.t)/Math.max(.0001,b.t-a.t);switch(a.curve||'linear'){case'easeIn':f=f*f;break;case'easeOut':f=1-(1-f)*(1-f);break;case'easeInOut':f=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2;break;case'hold':f=0;break;}return {zoom:a.zoom+(b.zoom-a.zoom)*f,x:a.x+(b.x-a.x)*f}}}
  return {zoom:100,x:0};
 }
 function saveMotionAtPlayhead(){
  const p=currentClipOffset();if(!p)return;
  p.q.keyframes=p.q.keyframes||[];
- const key={t:p.t,zoom:+$('motionZoom').value,x:+$('motionX').value};
+ const key={t:p.t,zoom:+$('motionZoom').value,x:+$('motionX').value,curve:$('motionCurve')?.value||'linear'};
  const i=p.q.keyframes.findIndex(z=>Math.abs(z.t-p.t)<.06);
  if(i>=0)p.q.keyframes[i]=key;else p.q.keyframes.push(key);
  p.q.keyframes.sort((a,b)=>a.t-b.t);
@@ -170,6 +170,7 @@ function saveMotionAtPlayhead(){
  renderKeyframeTrack();
 }
 ['motionZoom','motionX'].forEach(id=>$(id).oninput=()=>{const p=currentClipOffset();if(!p)return;const m={zoom:+$('motionZoom').value,x:+$('motionX').value};p.q.motion=m;saveMotionAtPlayhead();$('motionZoomVal').textContent=m.zoom+'%';$('motionXVal').textContent=m.x;draw()});
+if($('motionCurve'))$('motionCurve').onchange=()=>{saveMotionAtPlayhead();if($('curvePreview'))$('curvePreview').dataset.curve=$('motionCurve').value;draw()};
 $('addKeyframe').onclick=()=>{const p=currentClipOffset();if(!p){showHomeNotice('Import and select a video clip first.');return}saveMotionAtPlayhead();syncMotionControls();draw();if(navigator.vibrate)navigator.vibrate(12)};
 $('clearKeyframes').onclick=()=>{const p=currentClipOffset();if(!p)return;p.q.keyframes=[];p.q.motion={zoom:100,x:0};$('motionZoom').value=100;$('motionX').value=0;syncMotionControls();draw()};
 function jumpKeyframe(direction){
