@@ -293,10 +293,12 @@ document.getElementById('navHome').addEventListener('click',()=>{if(!profileView
 
 
 /* Editor dock shortcuts: show one full-width tool panel at a time on phones */
+function closeToolPanel(){document.querySelector('.editor-screen .tools')?.classList.remove('tool-panel-open');}
 function openToolPanel(id){
  const panel=document.getElementById(id);
  if(!panel)return;
  document.querySelectorAll('.editor-screen .tools section').forEach(section=>section.classList.toggle('tool-active',section===panel));
+ document.querySelector('.editor-screen .tools')?.classList.add('tool-panel-open');
  document.querySelectorAll('.editor-screen .editor-dock button').forEach(button=>button.classList.toggle('dock-active',({dockLibrary:'mediaTools',dockAdd:'mediaTools',dockText:'textTools',dockMotion:'motionTools',dockAdjust:'adjustTools'}[button.id]||'')===id));
  // Keep the mobile editor in place: changing tool panels never scrolls the page vertically.
 }
@@ -308,7 +310,7 @@ document.getElementById('restartAlt').addEventListener('click',()=>document.getE
 document.getElementById('dockText').addEventListener('click',()=>{openToolPanel('textTools');document.getElementById('overlay').focus({preventScroll:true})});
 document.getElementById('dockMotion').addEventListener('click',()=>{openToolPanel('motionTools');const p=document.getElementById('motionZoom');if(p)p.focus({preventScroll:true});});
 document.getElementById('dockAdjust').addEventListener('click',()=>openToolPanel('adjustTools'));
-document.getElementById('dockExport').addEventListener('click',()=>document.getElementById('exportBtn').click());
+document.getElementById('dockExport').addEventListener('click',()=>{closeToolPanel();document.getElementById('exportBtn').click()});
 
 
 /* Installable VENOX app (PWA) */
