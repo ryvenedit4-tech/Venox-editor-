@@ -699,3 +699,22 @@ body #homeScreen .bottom-nav{background:#06120cf5!important;border-top:1px solid
 body #homeScreen .nav-item{color:#a9cbb4!important}
 body #homeScreen .nav-item.active{color:#8dffb4!important}
 @media(max-width:760px){body #homeScreen .home-content{padding:14px 13px 110px!important;gap:17px!important}body #homeScreen .hero-card{min-height:350px!important;padding:25px!important}body #homeScreen .home-tiles{gap:10px!important}body #homeScreen .home-tile{min-height:140px!important;padding:15px!important}}
+
+
+/* Compact clip action drawer: horizontal category tabs + tool tiles, never a long vertical list */
+.editor-screen .clip-quick-tools{padding:11px!important;border-radius:17px!important}
+.editor-screen .clip-quick-heading{margin-bottom:10px!important}
+.editor-screen .clip-tool-tabs{display:flex!important;gap:7px!important;overflow-x:auto!important;scrollbar-width:none!important;padding:2px 0 10px!important}
+.editor-screen .clip-tool-tabs::-webkit-scrollbar{display:none!important}
+.editor-screen .clip-tool-tabs .clip-tab{flex:0 0 auto!important;min-height:36px!important;padding:0 16px!important;border:1px solid #34764d!important;border-radius:999px!important;background:#0b1c11!important;color:#b9d8c2!important;font-size:12px!important;font-weight:850!important}
+.editor-screen .clip-tool-tabs .clip-tab.active{background:linear-gradient(120deg,#a4ffc5,#35e783)!important;color:#03200e!important;border-color:#c3ffda!important}
+.editor-screen .clip-tool-page{display:none!important}
+.editor-screen .clip-tool-page.active{display:block!important;animation:venoxPanelIn .16s ease-out}
+.editor-screen .clip-tool-page .clip-quick-actions{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
+.editor-screen .clip-tool-page .clip-quick-actions button{min-width:0!important;min-height:68px!important;display:flex!important;flex-direction:column!important;gap:6px!important;align-items:center!important;justify-content:center!important;padding:8px 4px!important;border-radius:13px!important;font-size:11px!important;white-space:normal!important;text-align:center!important}
+.editor-screen .clip-tool-page .clip-quick-actions button span{font-size:19px!important;line-height:20px!important;color:#91ffb6!important}
+.editor-screen .clip-tool-page .clip-quick-actions #quickSplit{background:linear-gradient(120deg,#a4ffc5,#35e783)!important;color:#03200e!important}
+.editor-screen .clip-tool-page .clip-quick-actions #quickSplit span{color:#03200e!important}
+.editor-screen .clip-tool-page .quick-speed{min-height:68px!important;display:flex!important;flex-direction:column!important;gap:7px!important;align-items:center!important;justify-content:center!important;border:1px solid #34764d!important;border-radius:13px!important;background:#173322!important;color:#eafff4!important;font-size:11px!important}
+.editor-screen .clip-tool-page .quick-speed select{max-width:100%!important;background:#06150b!important;color:#9bffc0!important;border:1px solid #3b8051!important;border-radius:8px!important;padding:5px!important}
+@media(max-width:760px){.editor-screen .clip-tool-page .clip-quick-actions{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important}.editor-screen .clip-tool-page .clip-quick-actions button,.editor-screen .clip-tool-page .quick-speed{min-height:66px!important;font-size:10px!important}}
