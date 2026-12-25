@@ -670,3 +670,32 @@ body,.editor-screen{background:#06140b!important;color:#effff4!important}
 .editor-screen .preset-grid button.selected{background:linear-gradient(120deg,#a4ffc5,#35e783);color:#03200e;border-color:#c3ffda;box-shadow:0 0 0 2px #35f18b30,0 5px 16px #35f18b33}
 .editor-screen #textTools input[type=text],.editor-screen #textTools input:not([type=range]){min-height:48px;padding:12px}
 @media(max-width:760px){.editor-screen .studio-control-grid{gap:8px}.editor-screen .studio-control-grid label{font-size:13px}.editor-screen .preset-grid button{min-height:56px;font-size:13px}}
+
+
+/* VENOX STUDIO — visible home refresh */
+body #homeScreen{background:radial-gradient(ellipse at 50% -12%,#1a8b4b55,transparent 42%),linear-gradient(180deg,#07170d 0%,#030a06 100%)!important;color:#effff4!important}
+body #homeScreen .home-topbar{background:#07150df2!important;border-bottom:1px solid #286440!important;backdrop-filter:blur(18px)!important}
+body #homeScreen .home-brand{color:#f0fff5!important;font-weight:1000!important;letter-spacing:1.6px!important}
+body #homeScreen .home-logo{background:linear-gradient(145deg,#b0ffca,#24d66f)!important;color:#04210f!important;box-shadow:0 0 24px #35f18b55!important;border-radius:13px!important}
+body #homeScreen .hero-card{position:relative!important;overflow:hidden!important;min-height:390px!important;border-radius:26px!important;border:1px solid #48bd72!important;background:radial-gradient(ellipse at 82% 28%,#38ed8b88,transparent 35%),radial-gradient(ellipse at 92% 80%,#167b4055,transparent 45%),linear-gradient(135deg,#16472a 0%,#0b2113 52%,#061109 100%)!important;box-shadow:0 24px 65px #0008,0 0 38px #35f18b1f!important}
+body #homeScreen .hero-copy{position:relative!important;z-index:2!important;max-width:560px!important}
+body #homeScreen .hero-copy h1{font-size:clamp(42px,8vw,68px)!important;line-height:.98!important;letter-spacing:-2.8px!important;color:#f2fff6!important;text-shadow:0 6px 25px #0007!important}
+body #homeScreen .hero-copy p{color:#c1e9ce!important;font-size:15px!important;max-width:260px!important}
+body #homeScreen .hero-copy .eyebrow,body #homeScreen .eyebrow{color:#8cffb5!important;letter-spacing:2px!important;font-weight:950!important}
+body #homeScreen .hero-orbit{border-color:#77ffacaa!important;filter:drop-shadow(0 0 28px #35f18b66)!important}
+body #homeScreen .hero-orbit span{color:#a7ffc6!important;text-shadow:0 0 25px #35f18b!important}
+body #homeScreen .new-project.primary,body #homeScreen .nav-create{background:linear-gradient(120deg,#b0ffca,#45f28e 52%,#16b95e)!important;color:#03200e!important;border:1px solid #caffdc!important;box-shadow:0 10px 28px #35f18b4d!important;font-weight:950!important}
+body #homeScreen .home-tile{min-height:148px!important;border:1px solid #34764d!important;border-radius:20px!important;background:linear-gradient(145deg,#153b24,#0b1b10)!important;box-shadow:0 14px 35px #0006,inset 0 1px #ffffff0b!important}
+body #homeScreen .home-tile.ai-tile{background:radial-gradient(circle at 90% 5%,#35f18b38,transparent 44%),linear-gradient(145deg,#175333,#0b1b10)!important}
+body #homeScreen .home-tile strong{font-size:17px!important;color:#f2fff6!important}
+body #homeScreen .home-tile small{color:#b6d9c2!important}
+body #homeScreen .tile-icon{color:#a4ffc5!important;text-shadow:0 0 15px #35f18b66!important}
+body #homeScreen .section-title h2,body #homeScreen .projects-heading h1{color:#effff4!important}
+body #homeScreen .empty-project{border:1px solid #34764d!important;border-radius:17px!important;background:linear-gradient(145deg,#132c1b,#09160d)!important;color:#effff4!important;min-height:84px!important}
+body #homeScreen .empty-project small{color:#b2d3bd!important}
+body #homeScreen .home-bottom-promo{border:1px solid #2b6740!important;border-radius:20px!important;background:radial-gradient(circle at 90% 15%,#35f18b24,transparent 38%),linear-gradient(140deg,#10291a,#08130b)!important}
+body #homeScreen .home-bottom-promo h2{color:#eafff0!important}
+body #homeScreen .bottom-nav{background:#06120cf5!important;border-top:1px solid #2b6740!important;backdrop-filter:blur(20px)!important}
+body #homeScreen .nav-item{color:#a9cbb4!important}
+body #homeScreen .nav-item.active{color:#8dffb4!important}
+@media(max-width:760px){body #homeScreen .home-content{padding:14px 13px 110px!important;gap:17px!important}body #homeScreen .hero-card{min-height:350px!important;padding:25px!important}body #homeScreen .home-tiles{gap:10px!important}body #homeScreen .home-tile{min-height:140px!important;padding:15px!important}}
