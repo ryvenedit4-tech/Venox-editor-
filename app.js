@@ -302,7 +302,7 @@ function openToolPanel(id){
  document.querySelectorAll('.editor-screen .editor-dock button').forEach(button=>button.classList.toggle('dock-active',({dockLibrary:'mediaTools',dockAdd:'mediaTools',dockText:'textTools',dockMotion:'motionTools',dockAdjust:'adjustTools'}[button.id]||'')===id));
  // Keep the mobile editor in place: changing tool panels never scrolls the page vertically.
 }
-openToolPanel('mediaTools');
+closeToolPanel();
 document.getElementById('dockAdd').addEventListener('click',()=>{openToolPanel('mediaTools');document.getElementById('videoInput2').click()});
 document.getElementById('dockAI').addEventListener('click',()=>openToolPanel('adjustTools'));
 document.getElementById('dockLibrary').addEventListener('click',()=>{openToolPanel('mediaTools');document.getElementById('videoInput2').click()});
