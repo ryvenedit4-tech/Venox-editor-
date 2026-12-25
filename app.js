@@ -25,7 +25,7 @@ function updateTimelineRuler(){
  lane.style.width=Math.max(width,scroll.clientWidth-24)+'px';
  if(head){
   const pos=at(Math.min(playhead,Math.max(0,total()-.001)));
-  let x=0;
+  let x=12;
   if(pos){
    for(let i=0;i<pos.i;i++)x+=tiles[i]?.getBoundingClientRect().width||0;
    const tile=tiles[pos.i],w=tile?.getBoundingClientRect().width||0,d=Math.max(.001,clips[pos.i].end-clips[pos.i].start);
