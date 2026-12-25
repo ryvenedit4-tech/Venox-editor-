@@ -74,7 +74,7 @@ function updateClipQuickTools(){
  $('clipQuickName').textContent=(selected+1)+'. '+q.name;
  $('quickSpeed').value=String(q.speed||1);
 }
-$('quickSplit')?.addEventListener('click',()=>{if(!clips[selected])return;const p=at(playhead);if(!p||p.i!==selected){const base=clips.slice(0,selected).reduce((n,z)=>n+z.end-z.start,0);playhead=base+(clips[selected].end-clips[selected].start)/2;stop();loadAt(playhead);draw()}$('splitClip').click()});
+$('quickSplit')?.addEventListener('click',()=>{if(!clips[selected])return;const p=at(playhead);if(!p||p.i!==selected||p.offset<.08||(clips[selected].end-clips[selected].start-p.offset)<.08){const base=clips.slice(0,selected).reduce((n,z)=>n+z.end-z.start,0);playhead=base+(clips[selected].end-clips[selected].start)/2;stop();loadAt(playhead);draw()}$('splitClip').click()});
 $('quickSpeed')?.addEventListener('change',e=>{const q=clips[selected];if(!q)return;q.speed=+e.target.value;v.playbackRate=q.speed;$('clipSpeed').value=String(q.speed);if(navigator.vibrate)navigator.vibrate(10)});
 $('quickTrim')?.addEventListener('click',()=>{const controls=document.querySelector('.timeline .controls');if(controls){controls.scrollIntoView({behavior:'smooth',block:'nearest'});$('clipRangeStart').focus({preventScroll:true})}});
 $('quickDuplicate')?.addEventListener('click',()=>$('duplicateClip').click());
