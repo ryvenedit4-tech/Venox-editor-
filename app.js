@@ -272,3 +272,25 @@ document.getElementById('dockText').addEventListener('click',()=>{openToolPanel(
 document.getElementById('dockMotion').addEventListener('click',()=>{openToolPanel('motionTools');const p=document.getElementById('motionZoom');if(p)p.focus({preventScroll:true});});
 document.getElementById('dockAdjust').addEventListener('click',()=>openToolPanel('adjustTools'));
 document.getElementById('dockExport').addEventListener('click',()=>document.getElementById('exportBtn').click());
+
+
+/* Installable VENOX app (PWA) */
+if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(err=>console.warn('VENOX offline setup unavailable',err)));
+}
+let venoxInstallPrompt=null;
+const installButton=document.getElementById('installApp');
+window.addEventListener('beforeinstallprompt',event=>{
+ event.preventDefault();venoxInstallPrompt=event;
+ if(installButton)installButton.hidden=false;
+});
+if(installButton)installButton.addEventListener('click',async()=>{
+ if(!venoxInstallPrompt){showHomeNotice('In Chrome, open ⋮ and choose “Install app” or “Add to Home screen”.');return}
+ venoxInstallPrompt.prompt();
+ await venoxInstallPrompt.userChoice;
+ venoxInstallPrompt=null;installButton.hidden=true;
+});
+window.addEventListener('appinstalled',()=>{
+ if(installButton)installButton.hidden=true;
+ showHomeNotice('VENOX is installed on your phone. ♡');
+});
