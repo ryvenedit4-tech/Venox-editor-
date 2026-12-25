@@ -995,3 +995,24 @@ body #homeScreen .nav-item.active{color:#8dffb4!important}
  #editorScreen #empty label.primary{display:none!important}
  #editorScreen #videoInput,#editorScreen #videoInput2,#editorScreen #audioInput{display:none!important}
 }
+
+
+/* VENOX v5: keep file pickers invisible; importing is done from the dock only. */
+@media(max-width:760px){
+ #editorScreen #mediaTools,
+ #editorScreen .tools section#mediaTools,
+ #editorScreen input[type="file"]{display:none!important;visibility:hidden!important;width:0!important;height:0!important;position:absolute!important;left:-10000px!important;pointer-events:none!important}
+ #editorScreen .tools:not(.tool-panel-open){display:none!important}
+ #editorScreen .tools.tool-panel-open{display:block!important}
+ #editorScreen .tools section[hidden],
+ #editorScreen .tools section:not(.tool-active){display:none!important}
+ #editorScreen .workspace{min-height:0!important;overflow:hidden!important}
+ #editorScreen .preview-panel,#editorScreen .timeline{min-height:0!important}
+ #editorScreen .stage{min-height:0!important}
+ #editorScreen .timeline-scroll{min-height:0!important;overscroll-behavior:contain!important}
+ #editorScreen .editor-dock{flex-shrink:0!important}
+}
+@media(min-width:761px){
+ #editorScreen #mediaTools,
+ #editorScreen input[type="file"]{display:none!important}
+}
