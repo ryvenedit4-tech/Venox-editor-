@@ -417,3 +417,34 @@ body.calm-mode *,body.calm-mode *:before,body.calm-mode *:after{scroll-behavior:
  .editor-screen .editor-dock #dockExport{background:linear-gradient(135deg,#8966ef,#6047bd)!important;border-radius:10px!important;color:#fff!important}
  .editor-screen footer{display:none!important}
 }
+
+
+/* VENOX editor core — single horizontal timeline coordinate system */
+.editor-screen .timeline-scroll{position:relative!important;overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain!important;touch-action:pan-x pan-y!important}
+.editor-screen #videoClip{display:flex!important;flex-wrap:nowrap!important;gap:0!important;overflow:visible!important;width:max-content;min-width:100%;padding:8px 0 12px!important;touch-action:pan-y!important}
+.editor-screen #videoClip .clip-item{position:relative!important;flex:0 0 auto!important;max-width:none!important;height:82px!important;min-height:82px!important;border-radius:8px!important;border-right:3px solid #111522!important;overflow:visible!important;touch-action:pan-y!important}
+.editor-screen #videoClip .clip-item.active{outline:2px solid #f3edff!important;outline-offset:-2px!important;z-index:2}
+.editor-screen #videoClip .clip-item .trim-handle{position:absolute!important;top:0!important;bottom:0!important;width:26px!important;min-width:26px!important;height:100%!important;z-index:5!important;background:linear-gradient(90deg,#c0aaff,#8b68ed)!important;border:2px solid #f3edff!important;border-radius:7px!important;touch-action:none!important}
+.editor-screen #videoClip .clip-item .trim-left{left:0!important}
+.editor-screen #videoClip .clip-item .trim-right{right:0!important}
+.editor-screen .timeline-ruler{position:relative!important;display:block!important;height:32px!important;min-width:100%;white-space:nowrap!important;border-bottom:1px solid #3a4051!important;touch-action:pan-y!important}
+.editor-screen .timeline-ruler span{position:absolute!important;top:6px!important;transform:translateX(-50%)!important;display:block!important;flex:none!important;font-size:10px!important;color:#aab3c5!important;pointer-events:none!important}
+.editor-screen .timeline-ruler span:first-child{transform:none!important}
+.editor-screen .timeline-playhead{position:absolute!important;top:28px!important;bottom:0!important;left:0;width:38px!important;margin-left:-19px!important;z-index:20!important;pointer-events:auto!important;touch-action:none!important;background:transparent!important;box-shadow:none!important;cursor:ew-resize!important}
+.editor-screen .timeline-playhead:before{content:"";position:absolute;left:17px;top:0;bottom:0;width:4px;border-radius:4px;background:#ff4354;box-shadow:0 0 12px #ff4354aa}
+.editor-screen .timeline-playhead span{position:absolute!important;top:-25px!important;left:50%!important;transform:translateX(-50%)!important;white-space:nowrap!important;background:#ff4354!important;color:#fff!important;padding:4px 7px!important;border-radius:6px!important;font-size:11px!important;pointer-events:none!important}
+.editor-screen #audioClip{width:max-content!important;min-width:100%!important;overflow:visible!important}
+@media(max-width:760px){
+ .editor-screen .workspace{gap:8px!important}
+ .editor-screen .stage{max-height:32svh!important;min-height:155px!important}
+ .editor-screen .timeline-scroll{height:clamp(190px,27svh,260px)!important;max-height:none!important;min-height:190px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:0 12px 10px!important}
+ .editor-screen .timeline-zoom{position:relative!important}
+ .editor-screen .track-label{margin:8px 0 2px!important}
+ .editor-screen #videoClip .clip-item{height:76px!important;min-height:76px!important}
+ .editor-screen #videoClip .clip-item .trim-handle{width:30px!important;min-width:30px!important}
+ .editor-screen .timeline-actions{position:relative!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;padding:8px!important}
+ .editor-screen .timeline-actions #splitClip{grid-column:span 2!important;background:linear-gradient(135deg,#8966ef,#6047bd)!important;color:white!important;border:0!important}
+ .editor-screen .timeline-actions button{min-height:46px!important;font-size:12px!important}
+ .editor-screen .controls{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .editor-screen .editor-dock{position:fixed!important;bottom:0!important;left:0!important;right:0!important;z-index:100!important}
+}
