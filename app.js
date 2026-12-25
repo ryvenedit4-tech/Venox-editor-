@@ -83,6 +83,7 @@ document.getElementById('navHome').addEventListener('click',()=>{if(!profileView
 /* Editor dock shortcuts */
 document.getElementById('dockAdd').addEventListener('click',()=>document.getElementById('videoInput2').click());
 document.getElementById('dockAI').addEventListener('click',()=>showHomeNotice('AI-Werkzeuge kommen in einem späteren Update.'));
-document.getElementById('dockLibrary').addEventListener('click',()=>document.getElementById('audioInput').click());
+document.getElementById('dockLibrary').addEventListener('click',()=>document.getElementById('videoInput2').click());
+document.getElementById('restartAlt').addEventListener('click',()=>document.getElementById('restart').click());
 document.getElementById('dockText').addEventListener('click',()=>{document.getElementById('textTools').scrollIntoView({behavior:'smooth',block:'nearest'});document.getElementById('overlay').focus()});
 document.getElementById('dockAdjust').addEventListener('click',()=>document.getElementById('brightness').scrollIntoView({behavior:'smooth',block:'nearest'}));
