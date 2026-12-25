@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id),v=$('video'),c=$('canvas'),x=c.getContext('2d');
-let clips=[],selected=0,clipToolMode=false,playhead=0,playing=false,raf=0,last=0,serial=0,audio=null,audioUrl=null,timelineScale=128;
+let clips=[],selected=0,clipToolMode=false,playhead=0,playing=false,raf=0,last=0,serial=0,audio=null,audioUrl=null,timelineScale=128,timelineWidths=[];
 $('videoInput').multiple=true;$('videoInput2').multiple=true;
 const fmt=n=>{n=Math.max(0,+n||0);return new Date(n*1000).toISOString().slice(11,19)};
 const total=()=>clips.reduce((n,q)=>n+q.end-q.start,0);
@@ -10,8 +10,10 @@ const timeline=$('videoClip');
 function updateTimelineRuler(rebuild=true){
  const ruler=$('timelineRuler'),scroll=$('timelineScroll'),head=$('timelinePlayhead'),lane=$('videoClip');
  if(!ruler||!scroll||!lane)return;
- const tiles=[...lane.querySelectorAll('.clip-item')];
- let width=0;tiles.forEach(tile=>width+=tile.getBoundingClientRect().width||0);
+ const tiles=rebuild?[...lane.querySelectorAll('.clip-item')]:null;
+ if(rebuild)timelineWidths=tiles.map(tile=>tile.getBoundingClientRect().width||0);
+ const widths=timelineWidths;
+ let width=widths.reduce((sum,value)=>sum+value,0);
  const contentWidth=Math.max(width,scroll.clientWidth-24);
  const totalTime=total();
  if(rebuild){
@@ -20,7 +22,7 @@ function updateTimelineRuler(rebuild=true){
    let remain=Math.max(0,time),x=0;
    for(let i=0;i<clips.length;i++){
     const d=Math.max(.001,clips[i].end-clips[i].start);
-    const w=tiles[i]?.getBoundingClientRect().width||d*timelineScale;
+    const w=widths[i]||d*timelineScale;
     if(remain<=d)return x+w*(remain/d);
     remain-=d;x+=w;
    }
@@ -35,7 +37,7 @@ function updateTimelineRuler(rebuild=true){
  if(head){
   const pos=at(Math.min(playhead,Math.max(0,totalTime-.001)));
   let x=0;
-  if(pos){for(let i=0;i<pos.i;i++)x+=tiles[i]?.getBoundingClientRect().width||0;const w=tiles[pos.i]?.getBoundingClientRect().width||0,d=Math.max(.001,clips[pos.i].end-clips[pos.i].start);x+=w*Math.max(0,Math.min(1,pos.offset/d));}
+  if(pos){for(let i=0;i<pos.i;i++)x+=widths[i]||0;const w=widths[pos.i]||0,d=Math.max(.001,clips[pos.i].end-clips[pos.i].start);x+=w*Math.max(0,Math.min(1,pos.offset/d));}
   head.style.left=(x+12)+'px';head.style.transform='translateX(-50%)';
  }
 }
