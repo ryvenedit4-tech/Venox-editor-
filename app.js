@@ -46,5 +46,22 @@ document.getElementById('projectsTile').addEventListener('click',()=>showHomeNot
 document.getElementById('navProjects').addEventListener('click',()=>showHomeNotice('Deine Projektübersicht wird als nächster Schritt ergänzt.'));
 document.getElementById('aiTile').addEventListener('click',()=>showHomeNotice('AI Lab ist noch in Entwicklung.'));
 document.getElementById('navPresets').addEventListener('click',()=>showHomeNotice('Presets sind noch in Entwicklung.'));
-document.getElementById('navProfile').addEventListener('click',()=>showHomeNotice('Profilfunktionen sind noch in Entwicklung.'));
+
+const profileView=document.getElementById('profileView');
+const homeContent=document.querySelector('.home-content');
+const profileName=document.getElementById('profileName');
+const profileBio=document.getElementById('profileBio');
+const profileAvatar=document.getElementById('profileAvatarButton');
+const profileAvatarLarge=document.getElementById('profileAvatarLarge');
+const profileGreeting=document.getElementById('profileGreeting');
+function readProfile(){try{return JSON.parse(localStorage.getItem('venox-profile')||'{}')}catch(e){return {}}}
+function updateProfileUI(){const data=readProfile(),name=(data.name||'').trim(),letter=(name||'C').charAt(0).toUpperCase();profileName.value=data.name||'';profileBio.value=data.bio||'';profileAvatar.textContent=letter;profileAvatarLarge.textContent=letter;profileGreeting.textContent='Hallo, '+(name||'Creator')+' ✨';document.getElementById('calmMode').checked=localStorage.getItem('venox-calm-mode')==='1';document.body.classList.toggle('calm-mode',document.getElementById('calmMode').checked)}
+function openProfile(){homeContent.hidden=true;profileView.hidden=false;document.querySelectorAll('.nav-item').forEach(el=>el.classList.toggle('active',el.id==='navProfile'));updateProfileUI();window.scrollTo(0,0)}
+function closeProfile(){profileView.hidden=true;homeContent.hidden=false;document.querySelectorAll('.nav-item').forEach(el=>el.classList.toggle('active',el.id==='navHome'));window.scrollTo(0,0)}
+document.getElementById('navProfile').addEventListener('click',openProfile);
+document.getElementById('profileAvatarButton').addEventListener('click',openProfile);
+document.getElementById('profileBack').addEventListener('click',closeProfile);
+document.getElementById('saveProfile').addEventListener('click',()=>{const data={name:profileName.value.trim().slice(0,24),bio:profileBio.value.trim().slice(0,100)};try{localStorage.setItem('venox-profile',JSON.stringify(data));updateProfileUI();document.getElementById('profileSaveNote').textContent='Gespeichert ♡ Deine Angaben bleiben auf diesem Gerät.'}catch(e){document.getElementById('profileSaveNote').textContent='Speichern ist in diesem Browser nicht verfügbar.'}});
+document.getElementById('calmMode').addEventListener('change',e=>{try{localStorage.setItem('venox-calm-mode',e.target.checked?'1':'0')}catch(err){}document.body.classList.toggle('calm-mode',e.target.checked)});
+
 document.getElementById('navHome').addEventListener('click',backToHome);
