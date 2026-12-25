@@ -40,40 +40,6 @@ function updateTimelineRuler(){
  }
 }
 
-/* Draggable CapCut-style playhead and timeline seeking */
-const venoxPlayheadDragHandle=$('timelinePlayhead');
-function seekTimelineFromX(clientX){
- const lane=$('videoClip'),tiles=[...lane.querySelectorAll('.clip-item')];
- if(!tiles.length||!clips.length)return;
- const laneRect=lane.getBoundingClientRect();let remaining=clientX-laneRect.left,elapsed=0;
- for(let i=0;i<tiles.length;i++){
-  const w=tiles[i].getBoundingClientRect().width||Math.max(64,(clips[i].end-clips[i].start)*timelineScale);
-  if(remaining<=w){playhead=elapsed+(clips[i].end-clips[i].start)*Math.max(0,Math.min(1,remaining/w));break;}
-  remaining-=w+7;elapsed+=clips[i].end-clips[i].start;
-  if(i===tiles.length-1)playhead=total();
- }
- playhead=Math.max(0,Math.min(total(),playhead));
- stop();loadAt(Math.min(playhead,Math.max(0,total()-.001)));draw();
-}
-if(venoxPlayheadDragHandle&&!venoxPlayheadDragHandle.dataset.dragBound){
- venoxPlayheadDragHandle.dataset.dragBound='1';
- venoxPlayheadDragHandle.style.pointerEvents='auto';
- venoxPlayheadDragHandle.style.width='28px';
- venoxPlayheadDragHandle.style.transform='translateX(-13px)';
- venoxPlayheadDragHandle.style.touchAction='none';
- venoxPlayheadDragHandle.style.cursor='ew-resize';
- venoxPlayheadDragHandle.addEventListener('pointerdown',e=>{
-  if(!clips.length)return;
-  e.preventDefault();e.stopPropagation();
-  try{venoxPlayheadDragHandle.setPointerCapture(e.pointerId)}catch(err){}
-  seekTimelineFromX(e.clientX);
-  const move=ev=>seekTimelineFromX(ev.clientX);
-  const end=()=>{venoxPlayheadDragHandle.removeEventListener('pointermove',move);venoxPlayheadDragHandle.removeEventListener('pointerup',end);venoxPlayheadDragHandle.removeEventListener('pointercancel',end)};
-  venoxPlayheadDragHandle.addEventListener('pointermove',move);
-  venoxPlayheadDragHandle.addEventListener('pointerup',end);
-  venoxPlayheadDragHandle.addEventListener('pointercancel',end);
- });
-}
 function renderKeyframeTrack(){
  const track=$('keyframeTrack'),lane=$('videoClip');if(!track||!lane)return;
  track.innerHTML='';let pixelOffset=0,timeOffset=0,width=0;
@@ -218,8 +184,8 @@ $('nextKeyframe').onclick=()=>jumpKeyframe(1);
 $('play').onclick=()=>{if(!clips.length)return;if(playing){stop();return}if(playhead>=total())playhead=0;loadAt(playhead);playing=true;last=performance.now();$('play').textContent='Ⅱ';if(audio){audio.currentTime=playhead;audio.play().catch(()=>{})}v.play().catch(()=>{});tick()};
 $('restart').onclick=()=>{stop();playhead=0;if(clips.length)loadAt(0);draw()};$('setStart').onclick=()=>{let p=at(playhead);if(p){let q=clips[p.i];q.start=Math.min(q.end-.08,q.start+p.offset);render();loadAt(playhead)}};$('setEnd').onclick=()=>{let p=at(playhead);if(p){let q=clips[p.i];q.end=Math.max(q.start+.08,q.start+p.offset);render()}};
 $('seek').oninput=e=>{playhead=total()*(+e.target.value/1000);if(clips.length)loadAt(playhead);draw()};
-const venoxPlayheadDragHandle=$('timelinePlayhead'),timelineSurface=$('timelineScroll');
-if(venoxPlayheadDragHandle&&timelineSurface){
+const playheadHandle=$('timelinePlayhead'),timelineSurface=$('timelineScroll');
+if(playheadHandle&&timelineSurface){
  let draggingHead=false;
  const seekAtClientX=clientX=>{
   const lane=$('videoClip'),tiles=[...lane.querySelectorAll('.clip-item')];
@@ -237,13 +203,13 @@ if(venoxPlayheadDragHandle&&timelineSurface){
   selected=chosen;playhead=accumulated+offset*(clips[chosen].end-clips[chosen].start);
   stop();loadAt(playhead);draw();
  };
- venoxPlayheadDragHandle.style.pointerEvents='auto';
- venoxPlayheadDragHandle.style.touchAction='none';
- venoxPlayheadDragHandle.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();draggingHead=true;venoxPlayheadDragHandle.setPointerCapture(e.pointerId);seekAtClientX(e.clientX)});
- venoxPlayheadDragHandle.addEventListener('pointermove',e=>{if(draggingHead){e.preventDefault();seekAtClientX(e.clientX)}});
+ playheadHandle.style.pointerEvents='auto';
+ playheadHandle.style.touchAction='none';
+ playheadHandle.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();draggingHead=true;playheadHandle.setPointerCapture(e.pointerId);seekAtClientX(e.clientX)});
+ playheadHandle.addEventListener('pointermove',e=>{if(draggingHead){e.preventDefault();seekAtClientX(e.clientX)}});
  const endHeadDrag=()=>{draggingHead=false};
- venoxPlayheadDragHandle.addEventListener('pointerup',endHeadDrag);
- venoxPlayheadDragHandle.addEventListener('pointercancel',endHeadDrag);
+ playheadHandle.addEventListener('pointerup',endHeadDrag);
+ playheadHandle.addEventListener('pointercancel',endHeadDrag);
 }
 const rulerScrub=$('timelineRuler');
 if(rulerScrub){
