@@ -180,3 +180,14 @@ body.calm-mode *,body.calm-mode *:before,body.calm-mode *:after{scroll-behavior:
  .editor-dock button b{font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){.editor-screen *, .editor-screen *:before,.editor-screen *:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Direct touch trimming controls */
+.editor-screen .clip-item{position:relative!important;overflow:visible!important;touch-action:pan-y}
+.editor-screen .clip-item .trim-handle{position:absolute;z-index:8;top:0;bottom:0;width:19px;background:#a994ff;border:2px solid #f4efff;box-shadow:0 0 0 1px #201832,0 1px 8px #0009;display:block;touch-action:none;cursor:ew-resize}
+.editor-screen .clip-item .trim-left{left:-2px;border-radius:8px 3px 3px 8px}
+.editor-screen .clip-item .trim-right{right:-2px;border-radius:3px 8px 8px 3px}
+.editor-screen .clip-item .trim-handle:after{content:"";position:absolute;left:6px;top:50%;height:24px;width:3px;transform:translateY(-50%);border-left:1px solid #241b3d;border-right:1px solid #241b3d}
+.editor-screen .clip-item .trim-handle.trimming{background:#45e0bd;transform:scaleX(1.12)}
+.editor-screen .clip-item small{margin:0 15px 0 3px}
+.editor-screen .clip-item span{padding-left:4px;padding-right:4px}
+@media(max-width:600px){.editor-screen .clip-item{flex-basis:136px!important;width:136px!important;min-width:136px!important;height:76px!important}.editor-screen .clip-item .trim-handle{width:22px}}
