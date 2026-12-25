@@ -31,7 +31,7 @@ function updateTimelineRuler(){
    const tile=tiles[pos.i],w=tile?.getBoundingClientRect().width||0,d=Math.max(.001,clips[pos.i].end-clips[pos.i].start);
    x+=w*Math.max(0,Math.min(1,pos.offset/d));
   }
-  head.style.left=x+'px';head.style.transform='none';
+  head.style.left=x+'px';head.style.transform='translateX(-13px)';
   if(playing){
    const visibleX=x-scroll.scrollLeft;
    if(visibleX>scroll.clientWidth-48)scroll.scrollLeft=x-scroll.clientWidth+72;
@@ -40,6 +40,40 @@ function updateTimelineRuler(){
  }
 }
 
+/* Draggable CapCut-style playhead and timeline seeking */
+const playheadHandle=$('timelinePlayhead');
+function seekTimelineFromX(clientX){
+ const lane=$('videoClip'),tiles=[...lane.querySelectorAll('.clip-item')];
+ if(!tiles.length||!clips.length)return;
+ const laneRect=lane.getBoundingClientRect();let remaining=clientX-laneRect.left,elapsed=0;
+ for(let i=0;i<tiles.length;i++){
+  const w=tiles[i].getBoundingClientRect().width||Math.max(64,(clips[i].end-clips[i].start)*timelineScale);
+  if(remaining<=w){playhead=elapsed+(clips[i].end-clips[i].start)*Math.max(0,Math.min(1,remaining/w));break;}
+  remaining-=w+7;elapsed+=clips[i].end-clips[i].start;
+  if(i===tiles.length-1)playhead=total();
+ }
+ playhead=Math.max(0,Math.min(total(),playhead));
+ stop();loadAt(Math.min(playhead,Math.max(0,total()-.001)));draw();
+}
+if(playheadHandle&&!playheadHandle.dataset.dragBound){
+ playheadHandle.dataset.dragBound='1';
+ playheadHandle.style.pointerEvents='auto';
+ playheadHandle.style.width='28px';
+ playheadHandle.style.transform='translateX(-13px)';
+ playheadHandle.style.touchAction='none';
+ playheadHandle.style.cursor='ew-resize';
+ playheadHandle.addEventListener('pointerdown',e=>{
+  if(!clips.length)return;
+  e.preventDefault();e.stopPropagation();
+  try{playheadHandle.setPointerCapture(e.pointerId)}catch(err){}
+  seekTimelineFromX(e.clientX);
+  const move=ev=>seekTimelineFromX(ev.clientX);
+  const end=()=>{playheadHandle.removeEventListener('pointermove',move);playheadHandle.removeEventListener('pointerup',end);playheadHandle.removeEventListener('pointercancel',end)};
+  playheadHandle.addEventListener('pointermove',move);
+  playheadHandle.addEventListener('pointerup',end);
+  playheadHandle.addEventListener('pointercancel',end);
+ });
+}
 function renderKeyframeTrack(){
  const track=$('keyframeTrack'),lane=$('videoClip');if(!track||!lane)return;
  track.innerHTML='';let pixelOffset=0,timeOffset=0,width=0;
