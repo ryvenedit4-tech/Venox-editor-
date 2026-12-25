@@ -80,8 +80,26 @@ function stop(){playing=false;cancelAnimationFrame(raf);v.pause();if(audio)audio
 function tick(){if(!playing)return;let now=performance.now();playhead+=(now-last)/1000;last=now;draw();if(playhead>=total()){playhead=total();stop();loadAt(Math.max(0,playhead-.01));draw();return}let p=at(playhead);if(p){let q=clips[p.i];if(v.dataset.clip!==String(q.id))loadAt(playhead);else{let target=q.start+p.offset;v.playbackRate=q.speed||+$('clipSpeed').value||1;if(v.paused)v.play().catch(()=>{});if(Math.abs(v.currentTime-target)>.5)v.currentTime=target;draw()}}if(audio&&Math.abs(audio.currentTime-playhead)>.7)audio.currentTime=playhead;raf=requestAnimationFrame(tick)}
 function currentClipOffset(){const p=at(playhead);return p?{q:clips[p.i],t:p.offset}:null}
 function syncMotionControls(){const p=currentClipOffset();if(!p)return;const q=p.q,keys=q.keyframes||[];const k=keys.find(z=>Math.abs(z.t-p.t)<.06);const m=k||q.motion||{zoom:100,x:0};$('motionZoom').value=Math.round(m.zoom);$('motionX').value=Math.round(m.x);$('motionZoomVal').textContent=Math.round(m.zoom)+'%';$('motionXVal').textContent=Math.round(m.x);$('keyframeStatus').textContent=keys.length?keys.length+' keyframe(s) · '+fmt(p.t):'No keyframes yet'}
-['motionZoom','motionX'].forEach(id=>$(id).oninput=()=>{const p=currentClipOffset();if(!p)return;const m={zoom:+$('motionZoom').value,x:+$('motionX').value};p.q.motion=m;$('motionZoomVal').textContent=m.zoom+'%';$('motionXVal').textContent=m.x;draw()});
-$('addKeyframe').onclick=()=>{const p=currentClipOffset();if(!p){showHomeNotice('Import and select a video clip first.');return}p.q.keyframes=p.q.keyframes||[];const k={t:p.t,zoom:+$('motionZoom').value,x:+$('motionX').value};const i=p.q.keyframes.findIndex(z=>Math.abs(z.t-p.t)<.06);if(i>=0)p.q.keyframes[i]=k;else p.q.keyframes.push(k);p.q.keyframes.sort((a,b)=>a.t-b.t);syncMotionControls();draw();if(navigator.vibrate)navigator.vibrate(12)};
+function motionAt(q,t){
+ const keys=(q.keyframes||[]).slice().sort((a,b)=>a.t-b.t);
+ if(!keys.length)return q.motion||{zoom:100,x:0};
+ if(t<=keys[0].t)return {zoom:keys[0].zoom,x:keys[0].x};
+ if(t>=keys[keys.length-1].t)return {zoom:keys[keys.length-1].zoom,x:keys[keys.length-1].x};
+ for(let i=0;i<keys.length-1;i++){const a=keys[i],b=keys[i+1];if(t>=a.t&&t<=b.t){const f=(t-a.t)/Math.max(.0001,b.t-a.t);return {zoom:a.zoom+(b.zoom-a.zoom)*f,x:a.x+(b.x-a.x)*f}}}
+ return {zoom:100,x:0};
+}
+function saveMotionAtPlayhead(){
+ const p=currentClipOffset();if(!p)return;
+ p.q.keyframes=p.q.keyframes||[];
+ const key={t:p.t,zoom:+$('motionZoom').value,x:+$('motionX').value};
+ const i=p.q.keyframes.findIndex(z=>Math.abs(z.t-p.t)<.06);
+ if(i>=0)p.q.keyframes[i]=key;else p.q.keyframes.push(key);
+ p.q.keyframes.sort((a,b)=>a.t-b.t);
+ $('keyframeStatus').textContent=p.q.keyframes.length+' keyframe(s) · '+fmt(p.t);
+ renderKeyframeTrack();
+}
+['motionZoom','motionX'].forEach(id=>$(id).oninput=()=>{const p=currentClipOffset();if(!p)return;const m={zoom:+$('motionZoom').value,x:+$('motionX').value};p.q.motion=m;saveMotionAtPlayhead();$('motionZoomVal').textContent=m.zoom+'%';$('motionXVal').textContent=m.x;draw()});
+$('addKeyframe').onclick=()=>{const p=currentClipOffset();if(!p){showHomeNotice('Import and select a video clip first.');return}saveMotionAtPlayhead();syncMotionControls();draw();if(navigator.vibrate)navigator.vibrate(12)};
 $('clearKeyframes').onclick=()=>{const p=currentClipOffset();if(!p)return;p.q.keyframes=[];p.q.motion={zoom:100,x:0};$('motionZoom').value=100;$('motionX').value=0;syncMotionControls();draw()};
 $('play').onclick=()=>{if(!clips.length)return;if(playing){stop();return}if(playhead>=total())playhead=0;loadAt(playhead);playing=true;last=performance.now();$('play').textContent='Ⅱ';if(audio){audio.currentTime=playhead;audio.play().catch(()=>{})}v.play().catch(()=>{});tick()};
 $('restart').onclick=()=>{stop();playhead=0;if(clips.length)loadAt(0);draw()};$('setStart').onclick=()=>{let p=at(playhead);if(p){let q=clips[p.i];q.start=Math.min(q.end-.08,q.start+p.offset);render();loadAt(playhead)}};$('setEnd').onclick=()=>{let p=at(playhead);if(p){let q=clips[p.i];q.end=Math.max(q.start+.08,q.start+p.offset);render()}};
@@ -138,9 +156,12 @@ $('splitClip').onclick=()=>{
  if(!p){$('splitClip').textContent='Select a clip first';setTimeout(()=>$('splitClip').textContent='✂ Split',1600);return}
  let q=clips[p.i],cut=q.start+p.offset;
  if(cut-q.start<.08||q.end-cut<.08){$('splitClip').textContent='Move playhead inside clip';setTimeout(()=>$('splitClip').textContent='✂ Split',1800);return}
- const originalEnd=q.end,baseName=q.name.replace(/ \((left|right) part\)$/,''),originalKeys=(q.keyframes||[]).slice();
- q.end=cut;q.name=baseName+' (left part)';q.splitSide='left';q.keyframes=originalKeys.filter(k=>k.t<=p.offset);
- const right={...q,id:++serial,name:baseName+' (right part)',start:cut,end:originalEnd,splitSide:'right',keyframes:originalKeys.filter(k=>k.t>=p.offset).map(k=>({...k,t:k.t-p.offset}))};
+ const originalEnd=q.end,baseName=q.name.replace(/ \((left|right) part\)$/,''),originalKeys=(q.keyframes||[]).slice().sort((a,b)=>a.t-b.t);
+ const cutMotion=motionAt(q,p.offset),leftKeys=originalKeys.filter(k=>k.t<p.offset-.001),rightKeys=originalKeys.filter(k=>k.t>p.offset+.001).map(k=>({...k,t:k.t-p.offset}));
+ leftKeys.push({t:p.offset,zoom:cutMotion.zoom,x:cutMotion.x});
+ rightKeys.unshift({t:0,zoom:cutMotion.zoom,x:cutMotion.x});
+ q.end=cut;q.name=baseName+' (left part)';q.splitSide='left';q.keyframes=leftKeys;
+ const right={...q,id:++serial,name:baseName+' (right part)',start:cut,end:originalEnd,splitSide:'right',keyframes:rightKeys};
  clips.splice(p.i+1,0,right);selected=p.i+1;playhead=Math.min(total()-.001,playhead+.01);
  render();loadAt(playhead);draw();
  const btn=$('splitClip');btn.textContent='✓ Split into 2 clips';btn.classList.add('split-success');
