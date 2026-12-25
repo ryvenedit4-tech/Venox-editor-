@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "VENOX STUDIO",
+  "short_name": "VENOX",
+  "description": "Mobile video editing studio",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090a12",
+  "theme_color": "#090a12",
+  "categories": ["video", "photo", "productivity"],
+  "icons": [
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+  ]
+}
