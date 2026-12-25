@@ -540,3 +540,56 @@ body,.home-screen{background:#080e0b;color:#f4fff8}
   .editor-screen #seek{margin-bottom:10px!important}
 }
 @keyframes venoxPanelIn{from{opacity:.5;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+
+
+/* VENOX 2.0 — bold green creator identity, consistent across every screen */
+:root{
+ --bg:#06110b;--panel:#0e1b13;--panel2:#14271b;--line:#28543a;
+ --muted:#9bb5a4;--accent:#42f58d;--mint:#8dffb8;
+}
+body,.home-screen,.editor-screen{background-color:#06110b!important;color:#f2fff6!important}
+body:has(.home-screen),.home-screen{background-image:radial-gradient(ellipse at 12% 0%,#1a754033,transparent 36%),radial-gradient(ellipse at 95% 38%,#0f9b5030,transparent 32%),linear-gradient(180deg,#07130c,#050b07)!important}
+.topbar,.home-topbar,.bottom-nav,.editor-dock{background-color:#08150df2!important;border-color:#28543a!important}
+.brand b,.home-logo{background:linear-gradient(145deg,#a4ffc5,#39e58c 52%,#08763e)!important;color:#04210f!important;box-shadow:0 0 28px #39e58c55!important}
+.brand,.home-brand{color:#f3fff7!important}
+.primary,.new-project,.hero-copy .primary,.editor-topbar .primary,.editor-dock #dockExport{background:linear-gradient(115deg,#8dffb8,#39e58c 48%,#13a95c)!important;color:#04210f!important;border:1px solid #aaffc8!important;box-shadow:0 8px 28px #27df7b44!important}
+.panel,.home-tile,.profile-card,.projects-welcome,.empty-project,.home-bottom-promo{background:linear-gradient(145deg,#14271b,#0c1710)!important;border-color:#28543a!important}
+.hero-card{background:radial-gradient(ellipse at 78% 24%,#25c96d66,transparent 42%),linear-gradient(125deg,#10291a,#0a1710 65%,#07110b)!important;border:1px solid #34764d!important;box-shadow:0 18px 55px #0007,0 0 35px #20d87518!important}
+.hero-card:before{background:linear-gradient(90deg,#08150df0 0%,#0b1c12cc 54%,#0b1c1244 100%)!important}
+.hero-card:after,.hero-orbit,.hero-orbit:before,.hero-orbit:after{border-color:#65f69d88!important;box-shadow:0 0 35px #35e58b33!important}
+.hero-orbit span,.eyebrow,.tile-icon,.tile-arrow,.home-bell,.nav-item.active{color:#83ffb1!important}
+.home-tile{box-shadow:0 10px 28px #0004!important;transition:transform .18s,border-color .18s,box-shadow .18s}
+.home-tile:active{transform:scale(.975)!important}
+.ai-tile{background:linear-gradient(145deg,#164d2c,#102017 78%)!important;border-color:#347a4b!important}
+.tile-icon{filter:drop-shadow(0 0 9px #35e58b55)}
+.home-tile strong,.section-title h2,.profile-card-title h2{color:#f0fff5!important}
+.home-tile small,.hero-copy p,.home-bottom-promo p{color:#b4cdbd!important}
+.empty-mark,.empty-plus,.comfort-icon,.profile-card-icon{background:#173d27!important;color:#8cffb8!important}
+.profile-welcome{background:radial-gradient(circle at 85% 15%,#27d87555,transparent 38%),linear-gradient(130deg,#173b25,#0e1c13 72%)!important;border-color:#34764d!important}
+.profile-avatar,.profile-avatar-large,.profile-save{background:linear-gradient(145deg,#8dffb8,#19b765)!important;color:#04210f!important}
+.profile-input,.tools input:not([type=range]),.tools textarea,.tools select{background:#08150d!important;border-color:#315b40!important;color:#f2fff6!important}
+.profile-input:focus,.tools input:focus,.tools textarea:focus,.tools select:focus{border-color:#55f59a!important;box-shadow:0 0 0 3px #39e58c22!important}
+.editor-screen .tools section.tool-active{background:linear-gradient(145deg,#13271a,#0c1710)!important;border-color:#34764d!important}
+.editor-screen .tools section h3{color:#eafff0!important}
+.editor-screen .clip-item{background:linear-gradient(135deg,#087a43,#35db80)!important;border-color:#74ffad!important;color:#03170a!important}
+.editor-screen .clip-item span,.editor-screen .clip-item small,.editor-screen .clip-item b{background:#052b18dd!important;color:#eafff0!important}
+.editor-screen .clip-item.active{outline-color:#aaffc8!important;box-shadow:0 0 0 3px #39e58c33!important}
+.editor-screen .timeline-actions button,.transport button,.ghost{background:#173322!important;border-color:#356849!important;color:#eafff0!important}
+.editor-screen .timeline-actions button:active,.transport button:active{background:#246b40!important}
+.editor-screen .timeline-playhead:before,.editor-screen .timeline-playhead span{background:#ffcf5a!important;box-shadow:0 0 12px #ffcf5a88!important;color:#241900!important}
+.editor-screen .keyframe-track{background:linear-gradient(90deg,#153a25,#102016)!important;border-color:#34764d!important}
+.editor-screen .keyframe-marker{color:#8cffb8!important}
+.editor-screen .editor-dock button{color:#a9c5b2!important}
+.editor-screen .editor-dock button.dock-active{background:#19492d!important;color:#9bffc0!important;box-shadow:inset 0 0 0 1px #4de98a55!important}
+.bottom-nav{border-top:1px solid #28543a!important}
+.nav-create{background:linear-gradient(145deg,#8dffb8,#19b765)!important;color:#04210f!important;box-shadow:0 8px 25px #35e58b55!important}
+.home-notice{background:#13291c!important;border-color:#3a8b57!important;color:#eafff1!important}
+.install-app,.back-home,.profile-back{background:#11271a!important;border-color:#34764d!important;color:#a6ffc5!important}
+.projects-welcome{background:radial-gradient(circle at 90% 15%,#27d87555,transparent 38%),linear-gradient(130deg,#173b25,#0e1c13)!important}
+.gallery-empty{background:#0e1b13!important;border-color:#34764d!important}
+@media(max-width:760px){
+ .home-content{padding-left:14px!important;padding-right:14px!important}
+ .hero-card{min-height:350px!important;border-radius:22px!important}
+ .home-tile{border-radius:18px!important}
+ .editor-screen .editor-dock{background:#06110bf5!important;border-top:1px solid #34764d!important}
+}
