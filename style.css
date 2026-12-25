@@ -84,3 +84,40 @@ body.calm-mode *,body.calm-mode *:before,body.calm-mode *:after{scroll-behavior:
 .gallery-meta{padding:11px}.gallery-meta b,.gallery-meta small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gallery-meta b{font-size:12px}.gallery-meta small{font-size:10px;color:#9da1b3;margin-top:5px}
 .gallery-note{font-size:11px;color:#85899c;line-height:1.5;margin:16px 2px}
 @media(max-width:600px){.projects-view{padding:0 16px 30px}.projects-welcome{padding:20px 17px}.projects-welcome h2{font-size:19px}.projects-welcome p{font-size:12px}.projects-art{font-size:55px}.gallery-thumb{height:100px}}
+
+/* Nova-inspired mobile editing workspace */
+.editor-screen{min-height:100vh;background:#090a12;padding-bottom:78px}
+.editor-topbar{height:58px;position:sticky;top:0;z-index:30;background:#111320;border-bottom:1px solid #292b3d;padding:0 15px}
+.editor-topbar .back-home{font-size:27px;border:0;background:transparent;padding:4px 9px;color:#e5e5f1}
+.editor-topbar .project-name{display:block;flex:1;margin-left:12px;color:#f1eff9;font-size:15px;font-weight:750}
+.editor-topbar .project-name small{color:#d36b9c}
+.editor-topbar .primary{border-radius:20px;padding:9px 15px}
+.editor-screen .workspace{max-width:760px;display:flex;flex-direction:column;gap:0;margin:0 auto;padding:0}
+.editor-screen .panel{border:0;border-radius:0;background:#111320}
+.editor-screen .preview-panel{width:100%;padding:0 0 8px}
+.editor-screen .preview-heading{height:28px;min-height:28px;background:#111320;border:0;font-size:9px;padding:0 14px}
+.editor-screen .stage{aspect-ratio:1/1;width:min(100%,560px);max-height:54vh;margin:0 auto;background:#020204;border:1px solid #36384a}
+.editor-screen .stage video,.editor-screen .stage canvas{width:100%;height:100%;object-fit:contain}
+.editor-screen .transport{height:62px;padding:0 17px;gap:18px;background:#151827;justify-content:space-between}
+.editor-screen .transport span{font-size:12px;text-align:center;flex:1}
+.editor-screen .transport button{border:0;background:transparent;font-size:20px;color:#b9bfd0;min-width:34px}
+.editor-screen .transport .play-main{font-size:28px;color:#fff;min-width:48px}
+.editor-screen .timeline{width:100%;order:2;border-top:1px solid #292c3d;background:#0d101b}
+.editor-screen .timeline .heading{height:40px;background:#111320}
+.editor-screen .timeline-scroll{min-height:33vh;padding:14px 12px 18px;position:relative;background:linear-gradient(180deg,#0d101b,#101320)}
+.editor-screen .track-label{margin:8px 0 5px}
+.editor-screen .clip-lane{min-height:82px;border-top:1px solid #252b3b;border-bottom:1px solid #252b3b}
+.editor-screen .audio-lane{min-height:46px}
+.editor-screen .timeline-actions{padding:9px 12px;background:#111320}
+.editor-screen .timeline-actions button{border-radius:9px;padding:9px 13px}
+.editor-screen .controls{background:#111320}
+.editor-screen .tools{order:3;width:100%;max-height:none;display:flex;flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;border-top:1px solid #292b3d}
+.editor-screen .tools>.heading{display:none}
+.editor-screen .tools section{flex:0 0 86%;min-height:185px;scroll-snap-align:start;border-right:1px solid #303448;border-bottom:0}
+.editor-dock{position:fixed;z-index:28;bottom:0;left:0;right:0;height:76px;padding:7px max(8px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-around;background:#151827f5;backdrop-filter:blur(16px);border-top:1px solid #292d40}
+.editor-dock button{flex:1;min-width:0;border:0;background:transparent;color:#aab0c1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer}
+.editor-dock button span{font-size:23px;line-height:1;color:#c4c9d8}.editor-dock button b{font-size:10px;font-weight:650;white-space:nowrap}
+.editor-dock #dockAdd span{width:43px;height:43px;margin-top:-22px;border-radius:14px;background:#19d98b;color:#071b13;display:grid;place-items:center;font-size:30px;box-shadow:0 5px 20px #10d98a44}
+.editor-dock #dockAdd b{color:#37e7a2}
+@media(min-width:761px){.editor-screen .workspace{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(270px,.8fr);grid-template-areas:"preview tools" "timeline tools";padding:0 12px;gap:12px}.editor-screen .preview-panel{grid-area:preview}.editor-screen .timeline{grid-area:timeline}.editor-screen .tools{grid-area:tools;display:block;max-height:calc(100vh - 82px);overflow:auto}.editor-dock{display:none}.editor-screen .stage{aspect-ratio:16/9;max-height:none}.editor-screen .timeline-scroll{min-height:0}}
+@media(max-width:600px){.editor-screen .stage{width:min(100%,520px);max-height:52vh}.editor-screen .timeline-scroll{min-height:31vh}.editor-screen .timeline-actions button{font-size:11px}.editor-screen .tools section{flex-basis:88%}}
