@@ -292,27 +292,55 @@ galleryFiles.forEach((file,index)=>{const url=URL.createObjectURL(file);galleryU
 document.getElementById('navHome').addEventListener('click',()=>{if(!profileView.hidden)closeProfile();else if(!projectsView.hidden)closeProjects();else backToHome()});
 
 
-/* Editor dock shortcuts: show one full-width tool panel at a time on phones */
-function closeToolPanel(){document.querySelector('.editor-screen .tools')?.classList.remove('tool-panel-open');}
+/* VENOX mobile dock: Add imports VIDEO only; Audio imports audio only. */
+function closeToolPanel(){
+ document.querySelector('.editor-screen .tools')?.classList.remove('tool-panel-open');
+}
 function openToolPanel(id){
  const panel=document.getElementById(id);
  if(!panel)return;
  document.querySelectorAll('.editor-screen .tools section').forEach(section=>section.classList.toggle('tool-active',section===panel));
  document.querySelector('.editor-screen .tools')?.classList.add('tool-panel-open');
- document.querySelectorAll('.editor-screen .editor-dock button').forEach(button=>button.classList.toggle('dock-active',({dockLibrary:'mediaTools',dockAdd:'mediaTools',dockText:'textTools',dockMotion:'motionTools',dockAdjust:'adjustTools'}[button.id]||'')===id));
- // Keep the mobile editor in place: changing tool panels never scrolls the page vertically.
+}
+function setDockActive(id){
+ document.querySelectorAll('#editorScreen .editor-dock:not(.clip-context-dock) button').forEach(button=>button.classList.toggle('dock-active',button.id===id));
 }
 closeToolPanel();
-document.getElementById('dockAdd').addEventListener('click',()=>{closeToolPanel();document.getElementById('videoInput2').click()});
-document.getElementById('dockAI').addEventListener('click',()=>openToolPanel('adjustTools'));
-document.getElementById('dockLibrary').addEventListener('click',()=>{openToolPanel('mediaTools');document.getElementById('videoInput2').click()});
-document.getElementById('restartAlt').addEventListener('click',()=>document.getElementById('restart').click());
-document.getElementById('dockText').addEventListener('click',()=>{openToolPanel('textTools');document.getElementById('overlay').focus({preventScroll:true})});
-document.getElementById('dockMotion').addEventListener('click',()=>{openToolPanel('motionTools');const p=document.getElementById('motionZoom');if(p)p.focus({preventScroll:true});});
-document.getElementById('dockAdjust').addEventListener('click',()=>openToolPanel('adjustTools'));
-document.getElementById('dockExport').addEventListener('click',()=>{closeToolPanel();document.getElementById('exportBtn').click()});
-
-
+$('dockAdd').addEventListener('click',()=>{
+ closeToolPanel();
+ setDockActive('dockAdd');
+ $('videoInput2').click();
+});
+$('dockEdit').addEventListener('click',()=>{
+ closeToolPanel();
+ clipToolMode=false;
+ updateClipContextDock();
+ setDockActive('dockEdit');
+});
+$('dockAudio').addEventListener('click',()=>{
+ closeToolPanel();
+ setDockActive('dockAudio');
+ $('audioInput').click();
+});
+$('dockEffects').addEventListener('click',()=>{
+ setDockActive('dockEffects');
+ openToolPanel('adjustTools');
+});
+$('restartAlt').addEventListener('click',()=>$('restart').click());
+$('dockText').addEventListener('click',()=>{
+ setDockActive('dockText');
+ openToolPanel('textTools');
+ $('overlay').focus({preventScroll:true});
+});
+$('dockMotion').addEventListener('click',()=>{
+ setDockActive('dockMotion');
+ openToolPanel('motionTools');
+ $('motionZoom').focus({preventScroll:true});
+});
+$('dockExport').addEventListener('click',()=>{
+ closeToolPanel();
+ $('exportBtn').click();
+});
 /* Installable VENOX app (PWA) */
 if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(err=>console.warn('VENOX offline setup unavailable',err)));
