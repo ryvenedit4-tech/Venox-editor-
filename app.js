@@ -207,7 +207,7 @@ function openToolPanel(id){
  if(!panel)return;
  document.querySelectorAll('.editor-screen .tools section').forEach(section=>section.classList.toggle('tool-active',section===panel));
  document.querySelectorAll('.editor-screen .editor-dock button').forEach(button=>button.classList.toggle('dock-active',({dockLibrary:'mediaTools',dockAdd:'mediaTools',dockText:'textTools',dockMotion:'motionTools',dockAdjust:'adjustTools'}[button.id]||'')===id));
- if(matchMedia('(max-width:760px)').matches)panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+ // Keep the editor at the preview/timeline position; never auto-scroll the whole page to a tool panel.
 }
 openToolPanel('mediaTools');
 document.getElementById('dockAdd').addEventListener('click',()=>{openToolPanel('mediaTools');document.getElementById('videoInput2').click()});
