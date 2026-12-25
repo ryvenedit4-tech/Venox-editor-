@@ -21,3 +21,34 @@
  .controls label{font-size:10px}
  .tools section{min-height:195px}
 }
+
+/* VENOX home dashboard */
+[hidden]{display:none!important}
+.home-screen{min-height:100vh;padding-bottom:94px;background:#090a12;color:#f6f5fb}
+.home-topbar{height:82px;padding:0 22px;display:flex;align-items:center;justify-content:space-between}
+.home-brand{display:flex;align-items:center;gap:12px;color:#f7f4ff;text-decoration:none;font-size:20px;font-weight:900;letter-spacing:.3px}
+.home-brand small{display:block;color:#a6a2b9;font-size:9px;letter-spacing:3px;margin-top:2px}
+.home-logo{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:30px;font-weight:1000;color:#d9caff;background:radial-gradient(circle at 35% 25%,#bd9cff,#7141d9 48%,#17102c 72%);box-shadow:0 0 24px #7445e766}
+.home-actions{display:flex;align-items:center;gap:20px}.home-bell{font-size:27px;color:#d6d4e0}.profile-avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#7041e9;font-size:22px;font-weight:700}
+.home-content{max-width:760px;margin:12px auto;padding:0 20px}
+.hero-card{min-height:365px;border-radius:25px;position:relative;overflow:hidden;padding:38px 34px;background:radial-gradient(ellipse at 82% 25%,#6241a6 0%,transparent 38%),linear-gradient(125deg,#17152a,#242044 55%,#111522);display:flex;align-items:center;isolation:isolate}
+.hero-card:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0d0e18eF 0%,#11101ccc 52%,#11101a44 100%);z-index:-1}
+.hero-card:after{content:"";position:absolute;width:310px;height:310px;border:1px solid #bba2ff44;border-radius:50%;right:-65px;top:24px;box-shadow:0 0 0 25px #a88aff0b,0 0 0 55px #a88aff09,0 0 75px #9a6cff33;z-index:-1}
+.hero-copy{max-width:510px}.eyebrow{font-size:12px;letter-spacing:1.6px;font-weight:900;color:#c7b5ff}
+.hero-copy h1{font-size:clamp(32px,6vw,48px);line-height:1.05;letter-spacing:-1.5px;margin:24px 0 12px}.hero-copy p{font-size:17px;color:#c6c2d3;margin:0 0 28px}
+.new-project{cursor:pointer}.hero-copy .primary{border-radius:40px;padding:16px 27px;font-size:17px;min-height:58px;box-shadow:0 8px 26px #6c42e755}
+.hero-orbit{position:absolute;right:9%;top:24%;width:180px;height:180px;border:2px solid #bca3ff66;border-radius:50%;transform:rotate(-25deg);display:grid;place-items:center;box-shadow:inset 0 0 38px #8654e533,0 0 35px #8e68ff33}
+.hero-orbit:before,.hero-orbit:after{content:"";position:absolute;inset:18px -20px;border:2px solid #a68aff77;border-radius:50%;transform:rotate(55deg)}
+.hero-orbit:after{inset:-12px 30px;transform:rotate(-48deg);border-color:#e1d5ff55}.hero-orbit span{font-size:76px;font-weight:1000;color:#e3d8ff;text-shadow:0 0 35px #9c75ff}
+.home-tiles{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0 38px}
+.home-tile{min-height:178px;text-align:left;position:relative;border:1px solid #24263a;border-radius:22px;padding:22px;background:#151725;color:#f5f3fc;display:flex;flex-direction:column;align-items:flex-start;gap:10px;cursor:pointer}
+.ai-tile{background:linear-gradient(145deg,#2c1c62,#17182c 82%);border-color:#3a2a70}
+.tile-icon{font-size:29px;color:#a78bff;line-height:1}.home-tile strong{font-size:21px;margin-top:9px}.home-tile small{font-size:14px;line-height:1.45;color:#aaaabd;max-width:190px}.tile-arrow{position:absolute;right:20px;bottom:30px;font-size:30px;color:#a6a7b9}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.section-title h2{font-size:22px;margin:0}.see-all{font-size:11px;letter-spacing:1px;color:#a6a4b7}
+.empty-project{width:100%;display:flex;align-items:center;gap:15px;text-align:left;position:relative;border:1px solid #25283a;border-radius:18px;padding:18px;background:#131622;color:#f4f2fb;cursor:pointer}.empty-plus{width:48px;height:48px;display:grid;place-items:center;border-radius:13px;background:#282047;color:#bba4ff;font-size:30px}.empty-project b,.empty-project small{display:block}.empty-project b{font-size:14px}.empty-project small{font-size:12px;color:#9da2b5;margin-top:5px;padding-right:24px}
+.home-bottom-promo{margin:28px 0 8px;padding:22px;border-radius:18px;background:linear-gradient(115deg,#171a2a,#211b3c);display:flex;align-items:center;justify-content:space-between;overflow:hidden}.home-bottom-promo h2{font-size:19px;margin:10px 0 5px}.home-bottom-promo p{font-size:12px;color:#a9a9bb;max-width:290px;line-height:1.5;margin:0}.promo-mark{font-size:78px;font-weight:1000;color:#9b7aff44}
+.bottom-nav{position:fixed;z-index:20;bottom:0;left:0;right:0;height:82px;padding:8px max(12px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:#10121eee;backdrop-filter:blur(18px);border-top:1px solid #26283a;display:flex;align-items:center;justify-content:space-around}
+.nav-item{border:0;background:none;color:#85899d;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;min-width:52px;cursor:pointer}.nav-item span{font-size:24px;line-height:1.1}.nav-item.active{color:#a88aff}.nav-create{width:64px;height:64px;margin-top:-30px;border:0;border-radius:50%;background:linear-gradient(140deg,#a17aff,#6739ed);color:#fff;font-size:38px;box-shadow:0 8px 25px #6339df66}
+.home-notice{position:fixed;z-index:30;left:50%;bottom:100px;transform:translateX(-50%);background:#29243c;border:1px solid #544278;color:#f5efff;padding:11px 16px;border-radius:12px;font-size:13px;max-width:calc(100% - 32px);text-align:center;display:none}
+.back-home{border:1px solid #37334c;background:#1a1928;color:#e8e1ff;border-radius:9px;padding:9px 13px;font-weight:700}
+@media(max-width:600px){.home-topbar{height:88px;padding:0 20px}.home-content{padding:0 16px;margin:10px auto}.hero-card{min-height:385px;padding:28px 22px;align-items:flex-start}.hero-copy{position:relative;z-index:2}.hero-copy h1{font-size:37px;margin-top:30px}.hero-copy p{font-size:15px;max-width:260px}.hero-orbit{width:155px;height:155px;right:-28px;top:45%;opacity:.65}.home-tiles{gap:12px;margin:16px 0 34px}.home-tile{min-height:174px;padding:17px 15px;border-radius:19px}.home-tile strong{font-size:18px}.home-tile small{font-size:12px;max-width:145px}.tile-arrow{right:13px;bottom:22px}.section-title h2{font-size:20px}.home-bottom-promo{padding:18px}.editor-screen .topbar{position:sticky;top:0}.editor-screen .workspace{padding:0 8px}}
