@@ -148,11 +148,11 @@ $('videoInput').onchange=e=>{importVideos(e.target.files);e.target.value=''};
 $('videoInput2').onchange=e=>{importVideos(e.target.files);e.target.value=''};
 $('audioInput').onchange=e=>{let f=e.target.files[0];if(!f)return;if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=URL.createObjectURL(f);if(audio)audio.pause();audio=new Audio(audioUrl);audio.loop=true;audio.preload='auto';audio.volume=+$('volume').value/100;$('audioName').textContent=f.name;render()};
 function stop(){playing=false;cancelAnimationFrame(raf);v.pause();if(audio)audio.pause();$('play').textContent='▶'}
-function tick(){if(!playing)return;let now=performance.now();playhead+=(now-last)/1000;last=now;draw();if(playhead>=total()){playhead=total();stop();loadAt(Math.max(0,playhead-.01));draw();return}let p=at(playhead);if(p){let q=clips[p.i];if(v.dataset.clip!==String(q.id))loadAt(playhead);else{let target=q.start+p.offset;v.playbackRate=q.speed||+$('clipSpeed').value||1;if(v.paused)v.play().catch(()=>{});if(Math.abs(v.currentTime-target)>.5)v.currentTime=target;draw()}}if(audio&&Math.abs(audio.currentTime-playhead)>.7)audio.currentTime=playhead;raf=requestAnimationFrame(tick)}
+function tick(){if(!playing)return;let now=performance.now();playhead+=(now-last)/1000;last=now;if(playhead>=total()){playhead=total();stop();loadAt(Math.max(0,playhead-.01));draw();return}let p=at(playhead);if(p){let q=clips[p.i];if(v.dataset.clip!==String(q.id))loadAt(playhead);else{let target=q.start+p.offset;v.playbackRate=q.speed||+$('clipSpeed').value||1;if(v.paused)v.play().catch(()=>{});if(Math.abs(v.currentTime-target)>.5)v.currentTime=target;}}if(audio&&Math.abs(audio.currentTime-playhead)>.7)audio.currentTime=playhead;draw();raf=requestAnimationFrame(tick)}
 function currentClipOffset(){const p=at(playhead);return p?{q:clips[p.i],t:p.offset}:null}
 function syncMotionControls(){const p=currentClipOffset();if(!p)return;const q=p.q,keys=q.keyframes||[];const k=keys.find(z=>Math.abs(z.t-p.t)<.06);const m=motionAt(q,p.t);$('motionZoom').value=Math.round(m.zoom);$('motionX').value=Math.round(m.x);$('motionZoomVal').textContent=Math.round(m.zoom)+'%';$('motionXVal').textContent=Math.round(m.x);$('keyframeStatus').textContent=keys.length?keys.length+' keyframe(s) · '+fmt(p.t):'No keyframes yet'}
 function motionAt(q,t){
- const keys=(q.keyframes||[]).slice().sort((a,b)=>a.t-b.t);
+ const keys=q.keyframes||[];
  if(!keys.length)return q.motion||{zoom:100,x:0};
  if(t<=keys[0].t)return {zoom:keys[0].zoom,x:keys[0].x};
  if(t>=keys[keys.length-1].t)return {zoom:keys[keys.length-1].zoom,x:keys[keys.length-1].x};
