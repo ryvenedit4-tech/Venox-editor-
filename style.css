@@ -191,3 +191,20 @@ body.calm-mode *,body.calm-mode *:before,body.calm-mode *:after{scroll-behavior:
 .editor-screen .clip-item small{margin:0 15px 0 3px}
 .editor-screen .clip-item span{padding-left:4px;padding-right:4px}
 @media(max-width:600px){.editor-screen .clip-item{flex-basis:136px!important;width:136px!important;min-width:136px!important;height:76px!important}.editor-screen .clip-item .trim-handle{width:22px}}
+
+/* Screenshot fix: readable ruler and visible clip lanes on phone */
+.editor-screen .timeline-scroll{position:relative;overflow-x:auto;overflow-y:auto;scrollbar-gutter:stable;min-height:0}
+.editor-screen .timeline-ruler{position:relative;inset:auto;height:30px;min-width:520px;width:max(100%,520px);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:start;justify-items:start;gap:0;padding:0 8px;margin:0 0 8px;border-top:1px solid #394057;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(4% - 1px),#303548 calc(4% - 1px),#303548 4%);white-space:nowrap}
+.editor-screen .timeline-ruler span{display:block;min-width:0;padding-top:6px;white-space:nowrap;font-size:10px;line-height:14px;font-variant-numeric:tabular-nums}
+.editor-screen .timeline-playhead{position:absolute;top:31px;left:50%;bottom:8px;z-index:5;pointer-events:none}
+.editor-screen .timeline-scroll .track-label{margin:8px 0 5px}
+.editor-screen #videoClip{width:max-content;min-width:100%;min-height:94px;gap:8px;padding:8px 5px 12px}
+.editor-screen #videoClip .clip-item{height:76px;min-height:76px;flex:0 0 136px;width:136px;min-width:136px}
+.editor-screen #audioClip{min-height:48px;width:max-content;min-width:100%}
+@media(max-width:600px){
+ .editor-screen .stage{max-height:38svh;aspect-ratio:16/10}
+ .editor-screen .timeline-scroll{min-height:34svh;max-height:39svh;padding:8px 10px 12px;overflow:auto}
+ .editor-screen .timeline-ruler{min-width:520px;width:520px}
+ .editor-screen #videoClip{min-height:92px}
+ .editor-screen .timeline-playhead{left:50%}
+}
