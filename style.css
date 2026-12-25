@@ -770,3 +770,7 @@ body #homeScreen .nav-item.active{color:#8dffb4!important}
  .editor-screen .clip-context-dock button span{font-size:16px!important;line-height:17px!important}
  .editor-screen .clip-context-dock button b{font-size:8px!important;letter-spacing:-.2px!important}
 }
+
+
+/* Respect hidden state when switching between project and clip toolbars */
+.editor-screen .editor-dock[hidden]{display:none!important}
