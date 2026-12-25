@@ -310,3 +310,15 @@ body.calm-mode *,body.calm-mode *:before,body.calm-mode *:after{scroll-behavior:
 /* Playhead is positioned in the timeline coordinate space and follows playback */
 .editor-screen .timeline-scroll{position:relative!important}
 .editor-screen .timeline-playhead{z-index:6!important;pointer-events:none!important;transition:none!important}
+
+/* Clear split feedback and visible split boundary */
+.editor-screen #splitClip.split-success{background:#18c99a!important;color:#071b17!important;box-shadow:0 0 0 3px #18c99a44,0 6px 18px #18c99a55!important}
+.editor-screen .clip-item[data-split-side="left"]{border-right:4px solid #fff!important;border-top-right-radius:3px!important;border-bottom-right-radius:3px!important}
+.editor-screen .clip-item[data-split-side="right"]{border-left:4px solid #ffcf70!important;border-top-left-radius:3px!important;border-bottom-left-radius:3px!important}
+.editor-screen .timeline-scroll{position:relative!important;overflow-x:auto!important;scroll-behavior:auto!important}
+.editor-screen .timeline-playhead{z-index:12!important;top:34px!important;bottom:0!important;width:3px!important;background:#ff4354!important;box-shadow:0 0 0 1px #ff435455,0 0 12px #ff4354aa!important;pointer-events:none!important}
+.editor-screen .timeline-playhead span{z-index:13!important;left:50%!important;transform:translateX(-50%)!important;background:#ff4354!important;color:white!important;font-size:12px!important;padding:4px 8px!important}
+@media(max-width:600px){
+ .editor-screen #splitClip{min-height:60px!important;font-size:18px!important;letter-spacing:.2px}
+ .editor-screen .clip-item[data-split-side]{outline:2px solid #ffcf70!important;outline-offset:-2px!important}
+}
