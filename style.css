@@ -251,3 +251,18 @@ body.calm-mode *,body.calm-mode *:before,body.calm-mode *:after{scroll-behavior:
  .editor-screen #videoClip .clip-item{flex-basis:128px;width:128px;min-width:128px}
  .editor-screen .timeline-actions button{font-size:11px}
 }
+
+/* VENOX PRO mobile workflow controls */
+.timeline-zoom{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);color:#aeb8ca;font-size:10px;font-weight:800;letter-spacing:1px}
+.timeline-zoom input{flex:1;min-width:60px;accent-color:var(--mint);min-height:28px}
+.timeline-zoom output{min-width:34px;text-align:right;color:var(--mint);font-variant-numeric:tabular-nums}
+#videoClip .clip-item{flex-basis:var(--venox-clip-width,128px)!important;width:var(--venox-clip-width,128px)!important;min-width:var(--venox-clip-width,128px)!important}
+.controls select{background:#0b1019;color:#fff;border:1px solid #333c50;border-radius:6px;padding:7px;min-height:34px}
+#duplicateClip{border-color:#6550a9;color:#d9ceff}
+@media(max-width:600px){
+ .timeline-zoom{position:sticky;left:0;z-index:4;background:#141720}
+ .timeline-actions{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .timeline-actions button{font-size:10px;min-width:0;padding:8px 2px}
+ .controls label{min-width:calc(50% - 8px)}
+ .controls select{width:78px}
+}
