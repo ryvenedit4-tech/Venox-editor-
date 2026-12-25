@@ -42,20 +42,21 @@ function updateTimelineRuler(){
 
 function renderKeyframeTrack(){
  const track=$('keyframeTrack'),lane=$('videoClip');if(!track||!lane)return;
- track.innerHTML='';let offset=0,width=0;
+ track.innerHTML='';let pixelOffset=0,timeOffset=0,width=0;
  const tiles=[...lane.querySelectorAll('.clip-item')];
  clips.forEach((q,i)=>{
   const w=tiles[i]?.getBoundingClientRect().width||Math.max(64,(q.end-q.start)*timelineScale);
   (q.keyframes||[]).forEach((key,n)=>{
-   const marker=document.createElement('button');marker.type='button';marker.className='keyframe-marker'+(i===selected&&Math.abs(playhead-(offset+key.t))<.06?' current':'');
-   marker.style.left=(offset+w*Math.max(0,Math.min(1,key.t/Math.max(.001,q.end-q.start))))+'px';
+   const absoluteTime=timeOffset+key.t;
+   const marker=document.createElement('button');marker.type='button';marker.className='keyframe-marker'+(i===selected&&Math.abs(playhead-absoluteTime)<.06?' current':'');
+   marker.style.left=(pixelOffset+w*Math.max(0,Math.min(1,key.t/Math.max(.001,q.end-q.start))))+'px';
    marker.title='Keyframe '+(n+1)+' · '+fmt(key.t)+' · zoom '+Math.round(key.zoom)+'%';
    marker.setAttribute('aria-label',marker.title);
    marker.textContent='◆';
-   marker.onclick=()=>{stop();selected=i;playhead=offset+key.t;loadAt(playhead);render();draw()};
+   marker.onclick=()=>{stop();selected=i;playhead=absoluteTime;loadAt(playhead);render();draw()};
    track.appendChild(marker);
   });
-  offset+=w; width+=w;
+  pixelOffset+=w;timeOffset+=q.end-q.start;width+=w;
  });
  track.style.width=Math.max(width,$('timelineScroll').clientWidth-24)+'px';
 }
