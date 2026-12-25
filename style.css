@@ -987,3 +987,11 @@ body #homeScreen .nav-item.active{color:#8dffb4!important}
  #editorScreen .clip-lane{height:42px!important;min-height:42px!important}
  #editorScreen .clip-item{height:36px!important;min-height:36px!important}
 }
+
+
+/* VENOX v5: file pickers are opened only by the bottom dock, never shown as form fields */
+@media(max-width:760px){
+ #editorScreen #mediaTools{display:none!important}
+ #editorScreen #empty label.primary{display:none!important}
+ #editorScreen #videoInput,#editorScreen #videoInput2,#editorScreen #audioInput{display:none!important}
+}
