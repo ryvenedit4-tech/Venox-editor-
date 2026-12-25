@@ -325,3 +325,21 @@ body.calm-mode *,body.calm-mode *:before,body.calm-mode *:after{scroll-behavior:
 
 .editor-screen .timeline-ruler{z-index:8!important;touch-action:none!important;cursor:crosshair!important}
 .editor-screen .timeline-ruler span{pointer-events:none!important}
+
+/* Thumb-first timeline: drag the red handle itself to choose the exact split point */
+@media(max-width:600px){
+ .editor-screen .timeline-scroll{overflow-x:auto!important;overflow-y:visible!important;position:relative!important}
+ .editor-screen .timeline-playhead{width:38px!important;margin-left:-19px!important;left:0;top:30px!important;bottom:0!important;z-index:30!important;pointer-events:auto!important;touch-action:none!important;cursor:ew-resize!important;background:transparent!important;box-shadow:none!important}
+ .editor-screen .timeline-playhead::before{content:"";position:absolute;left:17px;top:0;bottom:0;width:4px;border-radius:4px;background:#ff4354;box-shadow:0 0 12px #ff4354aa}
+ .editor-screen .timeline-playhead span{position:absolute!important;left:50%!important;top:-25px!important;transform:translateX(-50%)!important;white-space:nowrap!important;pointer-events:none!important}
+ .editor-screen .trim-handle{width:34px!important;min-width:34px!important;height:100%!important;display:block!important;position:relative!important;z-index:8!important;touch-action:none!important;background:linear-gradient(90deg,#a88aff,#8061e8)!important;border-radius:9px!important;box-shadow:0 0 0 2px #fff8!important}
+ .editor-screen .trim-handle::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:24px;transform:translate(-50%,-50%);border-radius:4px;background:#21173e}
+ .editor-screen .clip-item{touch-action:pan-y!important}
+ .editor-screen #exportBtn{display:none!important}
+ .editor-screen .editor-dock{display:flex!important;justify-content:flex-start!important;overflow-x:auto!important;overflow-y:hidden!important;gap:5px!important;padding:7px 10px calc(7px + env(safe-area-inset-bottom))!important;scrollbar-width:none!important}
+ .editor-screen .editor-dock::-webkit-scrollbar{display:none}
+ .editor-screen .editor-dock button{flex:0 0 64px!important;min-width:64px!important;min-height:58px!important}
+ .editor-screen #dockText,.editor-screen #dockExport{background:#242038!important;border:1px solid #55447c!important;border-radius:13px!important}
+ .editor-screen #dockExport{color:#fff!important;background:linear-gradient(135deg,#8966ef,#6047bd)!important}
+ .editor-screen .timeline{padding-bottom:calc(18px + env(safe-area-inset-bottom))!important}
+}
