@@ -733,3 +733,15 @@ body #homeScreen .nav-item.active{color:#8dffb4!important}
  min-height:68px!important;
 }
 .editor-screen .clip-tool-page .clip-quick-actions>.quick-speed{box-sizing:border-box!important}
+
+
+/* CapCut-style contextual bottom toolbar: selecting a clip replaces the project toolbar */
+.editor-screen .clip-context-dock[hidden]{display:none!important}
+.editor-screen .clip-context-dock{display:flex!important;overflow-x:auto!important;justify-content:flex-start!important;gap:5px!important;padding-left:8px!important;padding-right:8px!important}
+.editor-screen .clip-context-dock button{flex:0 0 66px!important;min-width:66px!important;min-height:58px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;border-radius:12px!important;background:linear-gradient(145deg,#173b24,#0b1c11)!important;color:#dffff0!important}
+.editor-screen .clip-context-dock button span{font-size:19px!important;color:#8dffb4!important;line-height:20px!important}
+.editor-screen .clip-context-dock button b{font-size:10px!important;white-space:nowrap!important}
+.editor-screen .clip-context-dock #ctxSplit{background:linear-gradient(120deg,#a4ffc5,#35e783)!important;color:#03200e!important}
+.editor-screen .clip-context-dock #ctxSplit span{color:#03200e!important}
+.editor-screen .clip-context-dock #ctxDelete{color:#ffc1c1!important}
+@media(max-width:760px){.editor-screen .clip-context-dock{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:50!important;padding:9px 8px max(9px,env(safe-area-inset-bottom))!important;background:#041009f5!important;border-top:1px solid #347e4c!important;box-shadow:0 -10px 30px #0009!important;backdrop-filter:blur(20px)!important}.editor-screen .clip-context-dock button{flex-basis:64px!important;min-width:64px!important}}
