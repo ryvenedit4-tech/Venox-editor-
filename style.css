@@ -283,3 +283,26 @@ body.calm-mode *,body.calm-mode *:before,body.calm-mode *:after{scroll-behavior:
  #motionTools .motion-actions button{min-height:50px;font-size:13px}
  #motionTools input[type=range]{height:38px}
 }
+
+
+/* VENOX phone usability fix: keep the complete timeline and split tools reachable */
+@media(max-width:600px){
+ .editor-screen{padding-bottom:calc(118px + env(safe-area-inset-bottom))!important}
+ .editor-screen .timeline{min-height:0!important}
+ .editor-screen .timeline-scroll{min-height:210px!important;height:30vh!important;max-height:300px!important;overflow-x:auto!important;overflow-y:auto!important;padding:42px 12px 12px!important;scrollbar-width:thin}
+ .editor-screen .timeline-ruler{top:8px!important;left:12px!important;right:12px!important;height:25px!important;display:flex!important;justify-content:space-between!important;gap:8px!important;white-space:nowrap!important;font-size:10px!important}
+ .editor-screen .timeline-ruler span{flex:1 1 0;text-align:center;min-width:0}
+ .editor-screen .timeline-playhead{top:34px!important;bottom:0!important;left:50%!important}
+ .editor-screen .clip-lane{min-height:88px!important;padding:8px 2px 12px!important;gap:9px!important}
+ .editor-screen .clip-item{height:78px!important;flex-basis:150px!important;width:150px!important;min-width:150px!important;font-size:12px!important}
+ .editor-screen .trim-handle{width:24px!important;min-width:24px!important;touch-action:none!important}
+ .editor-screen .timeline-actions{position:relative!important;z-index:5!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;padding:10px 12px!important;background:#151827!important}
+ .editor-screen .timeline-actions button{min-height:48px!important;font-size:14px!important;border-radius:12px!important}
+ .editor-screen #splitClip{grid-column:1/-1!important;min-height:56px!important;font-size:17px!important;font-weight:850!important;background:linear-gradient(135deg,#8b68f0,#6046bc)!important;color:#fff!important;border:0!important;box-shadow:0 5px 16px #7152d544!important}
+ .editor-screen .editor-dock{height:calc(78px + env(safe-area-inset-bottom))!important;overflow-x:auto!important;justify-content:flex-start!important;gap:2px!important}
+ .editor-screen .editor-dock button{flex:0 0 19%!important;min-width:58px!important}
+ .editor-screen .editor-dock button b{font-size:9px!important}
+ .editor-screen .tools{scroll-padding-inline:12px}
+ .editor-screen .tools section{flex-basis:94%!important;min-height:230px!important}
+ #motionTools{scroll-margin:20px}
+}
