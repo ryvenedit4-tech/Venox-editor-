@@ -2,3 +2,22 @@
 /* Timeline visibility and touch-friendly clip strip */
 .clip-lane{display:flex;flex-wrap:nowrap;align-items:stretch;gap:8px;min-height:82px;overflow-x:auto;overflow-y:hidden;padding:7px 3px 10px;overscroll-behavior-x:contain;touch-action:pan-x}.clip-item{flex:0 0 124px;width:124px;max-width:none;min-width:124px;height:68px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:7px;border-radius:8px;background-color:#38275f;background-size:cover;background-position:center;border:1px solid #6d57b2;color:#fff;text-align:left;overflow:hidden}.clip-item.active{outline:2px solid #eee5ff;outline-offset:1px}.clip-item span,.clip-item small,.clip-item b{background:#12101dcc;border-radius:4px;padding:2px 5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.clip-item.drop-target{outline:2px dashed #55d9ca}.clip-item.dragging{opacity:.35}.timeline-actions{display:flex;gap:7px;flex-wrap:wrap;padding:6px 12px 10px}.timeline-actions button{min-height:38px;touch-action:manipulation}
 @media(max-width:760px){.clip-lane{min-height:88px}.clip-item{flex-basis:116px;width:116px;min-width:116px;height:72px}}
+
+/* VENOX mobile editing usability pass */
+.clip-item{position:relative;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y;box-shadow:0 2px 8px #0005}
+.clip-item:active{cursor:grabbing}
+.clip-item:before{content:"⠿";position:absolute;right:6px;top:4px;padding:1px 5px;border-radius:5px;background:#100d1bcc;color:#fff;font-size:15px;line-height:18px}
+.clip-item.dragging{opacity:.42;transform:scale(.97)}
+.clip-item.drop-target{outline:2px dashed var(--mint)!important;outline-offset:2px}
+.timeline-actions button{font-weight:700}
+.timeline-actions button:not(:disabled):active{background:#55428b;transform:translateY(1px)}
+#videoClip{scroll-behavior:smooth;scrollbar-color:#6550a9 #171b26;scrollbar-width:thin}
+#videoClip::-webkit-scrollbar{height:7px}
+#videoClip::-webkit-scrollbar-thumb{background:#6550a9;border-radius:9px}
+@media(max-width:760px){
+ .clip-item{flex-basis:128px!important;width:128px!important;min-width:128px!important;height:76px!important}
+ .timeline-actions{position:sticky;left:0;background:var(--panel);padding-top:7px}
+ .timeline-actions button{flex:1 1 auto;min-width:58px;font-size:11px}
+ .controls label{font-size:10px}
+ .tools section{min-height:195px}
+}
