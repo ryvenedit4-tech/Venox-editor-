@@ -313,3 +313,17 @@ window.addEventListener('appinstalled',()=>{
  if(installButton)installButton.hidden=true;
  showHomeNotice('VENOX is installed on your phone. ♡');
 });
+
+
+// Clip editor: compact CapCut-inspired category tabs and action grid.
+document.querySelectorAll('[data-clip-tab]').forEach(tab=>tab.addEventListener('click',()=>{
+ const name=tab.dataset.clipTab;
+ document.querySelectorAll('[data-clip-tab]').forEach(t=>t.classList.toggle('active',t===tab));
+ document.querySelectorAll('[data-clip-page]').forEach(p=>p.classList.toggle('active',p.dataset.clipPage===name));
+}));
+$('quickOverlay')?.addEventListener('click',()=>{openToolPanel('textTools');$('overlay').focus({preventScroll:true})});
+$('quickMotionAdd')?.addEventListener('click',()=>$('addKeyframe').click());
+$('quickEffects')?.addEventListener('click',()=>openToolPanel('adjustTools'));
+$('quickCurve')?.addEventListener('click',()=>showHomeNotice('Curve speed is not implemented yet. Normal clip speed works in the Speed tab.'));
+$('quickFreeze')?.addEventListener('click',()=>showHomeNotice('Freeze-frame editing is not implemented yet.'));
+$('quickRemoveBg')?.addEventListener('click',()=>showHomeNotice('AI background removal is not available in this browser editor yet.'));
