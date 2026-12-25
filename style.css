@@ -506,3 +506,37 @@ body,.home-screen{background:#080e0b;color:#f4fff8}
 .transport button:active,.timeline-actions button:not(:disabled):active{background:#1b5837!important}
 .home-notice{background:#13291c!important;border-color:#2e8050!important;color:#eafff1!important}
 @media(max-width:760px){.editor-screen .timeline-actions #splitClip{background:linear-gradient(135deg,#35e58b,#159d5d)!important;color:#04130b!important}}
+
+
+/* Mobile-first CapCut-like workspace: preview, timeline, then a comfortable tool drawer */
+@media(max-width:760px){
+  body.editor-open{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
+  .editor-screen .workspace{display:flex!important;flex-direction:column!important;gap:10px!important;padding:0 10px 18px!important;margin:8px auto 0!important}
+  .editor-screen .preview-panel{order:1!important;border-radius:16px!important}
+  .editor-screen .preview-heading{min-height:34px!important;padding:0 12px!important;font-size:9px!important}
+  .editor-screen .stage{aspect-ratio:16/9!important;max-height:30svh!important;min-height:155px!important}
+  .editor-screen .transport{height:48px!important;padding:0 12px!important}
+  .editor-screen .timeline{order:2!important;border-radius:16px!important}
+  .editor-screen .timeline>.heading{min-height:38px!important}
+  .editor-screen .timeline-scroll{height:clamp(170px,25svh,220px)!important;min-height:170px!important;padding:0 10px 8px!important}
+  .editor-screen .timeline-actions{position:relative!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;padding:8px!important;gap:6px!important}
+  .editor-screen .timeline-actions button{min-width:0!important;min-height:42px!important;padding:6px 3px!important;font-size:11px!important}
+  .editor-screen .controls{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:10px!important;gap:8px!important}
+  .editor-screen .tools{order:3!important;display:block!important;max-height:none!important;overflow:visible!important;width:100%!important;border-radius:16px!important;background:#111a14!important;border:1px solid #28513a!important;margin-bottom:12px!important}
+  .editor-screen .tools section{display:none!important;width:100%!important;min-height:0!important;padding:18px 15px 22px!important;border:0!important;border-radius:16px!important;background:transparent!important}
+  .editor-screen .tools section.tool-active{display:block!important;animation:venoxPanelIn .18s ease-out}
+  .editor-screen .tools section h3{font-size:16px!important;margin:0 0 14px!important;color:#effff5!important}
+  .editor-screen .tools section p{font-size:12px!important;line-height:1.5!important}
+  .editor-screen .tools section label{font-size:13px!important;margin:13px 0 8px!important}
+  .editor-screen .tools section input:not([type=range]),.editor-screen .tools section select{min-height:52px!important;border-radius:12px!important;padding:12px!important;font-size:16px!important;background:#0b130e!important;border:1px solid #31523e!important}
+  .editor-screen .tools section input[type=range]{min-height:42px!important;margin:8px 0 12px!important}
+  .editor-screen .tools section .upload{min-height:52px!important;display:flex!important;align-items:center!important;border-radius:12px!important;background:#17291d!important;border:1px solid #315d40!important}
+  .editor-screen .editor-dock{height:calc(76px + env(safe-area-inset-bottom))!important;padding:5px 5px calc(5px + env(safe-area-inset-bottom))!important;background:#09110cf5!important;border-top:1px solid #28513a!important;backdrop-filter:blur(18px)!important;justify-content:space-between!important;gap:3px!important}
+  .editor-screen .editor-dock button{flex:1 1 0!important;min-width:0!important;height:60px!important;min-height:56px!important;border-radius:12px!important;background:transparent!important;color:#a8b9ad!important;gap:4px!important}
+  .editor-screen .editor-dock button span{font-size:20px!important;line-height:22px!important}
+  .editor-screen .editor-dock button b{font-size:9px!important;letter-spacing:0!important}
+  .editor-screen .editor-dock button.dock-active{background:#173c28!important;color:#8cffb8!important}
+  .editor-screen .editor-dock #dockExport{background:linear-gradient(135deg,#35e58b,#159d5d)!important;color:#04130b!important;border-radius:12px!important}
+  .editor-screen #seek{margin-bottom:10px!important}
+}
+@keyframes venoxPanelIn{from{opacity:.5;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
