@@ -658,3 +658,15 @@ body,.editor-screen{background:#06140b!important;color:#effff4!important}
  .editor-screen .editor-dock button{flex:0 0 64px!important;min-width:64px!important}
  .editor-screen .tools{margin-bottom:20px!important}
 }
+
+
+/* Creator controls and preset cards */
+.editor-screen .studio-control-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.editor-screen .studio-control-grid label{display:flex;flex-direction:column;gap:7px;color:#b9e8c8;font-size:12px;font-weight:800}
+.editor-screen .studio-control-grid input[type=color]{width:100%;height:44px;padding:4px;background:#07170d;border:1px solid #347e4c;border-radius:11px}
+.editor-screen .studio-control-grid select{width:100%;min-height:44px;padding:8px;background:#07170d;color:#eafff0;border:1px solid #347e4c;border-radius:11px}
+.editor-screen .preset-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 16px}
+.editor-screen .preset-grid button{min-height:52px;border:1px solid #367e4d;border-radius:12px;background:linear-gradient(145deg,#1d4329,#0d2114);color:#eafff0;font-weight:850;font-size:12px;box-shadow:inset 0 1px #ffffff0b}
+.editor-screen .preset-grid button.selected{background:linear-gradient(120deg,#a4ffc5,#35e783);color:#03200e;border-color:#c3ffda;box-shadow:0 0 0 2px #35f18b30,0 5px 16px #35f18b33}
+.editor-screen #textTools input[type=text],.editor-screen #textTools input:not([type=range]){min-height:48px;padding:12px}
+@media(max-width:760px){.editor-screen .studio-control-grid{gap:8px}.editor-screen .studio-control-grid label{font-size:13px}.editor-screen .preset-grid button{min-height:56px;font-size:13px}}
