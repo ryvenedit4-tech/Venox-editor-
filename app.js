@@ -284,12 +284,12 @@ window.addEventListener('beforeinstallprompt',event=>{
  event.preventDefault();venoxInstallPrompt=event;
  if(installButton)installButton.hidden=false;
 });
-if(installButton)installButton.addEventListener('click',async()=>{
- if(!venoxInstallPrompt){showHomeNotice('In Chrome, open ⋮ and choose “Install app” or “Add to Home screen”.');return}
+if(installButton){installButton.hidden=false;installButton.textContent='＋ Install VENOX';installButton.addEventListener('click',async()=>{
+ if(!venoxInstallPrompt){showHomeNotice('To install: tap Chrome ⋮ (top right), then “Install app” or “Add to Home screen”. If it is missing, reload this page after the update finishes.');return}
  venoxInstallPrompt.prompt();
  await venoxInstallPrompt.userChoice;
  venoxInstallPrompt=null;installButton.hidden=true;
-});
+})}
 window.addEventListener('appinstalled',()=>{
  if(installButton)installButton.hidden=true;
  showHomeNotice('VENOX is installed on your phone. ♡');
