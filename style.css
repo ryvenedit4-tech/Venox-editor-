@@ -1016,3 +1016,36 @@ body #homeScreen .nav-item.active{color:#8dffb4!important}
  #editorScreen #mediaTools,
  #editorScreen input[type="file"]{display:none!important}
 }
+
+
+/* VENOX v6: never show the Media/import panel in the editor workspace. */
+#editorScreen #mediaTools,
+#editorScreen .tools section#mediaTools,
+#editorScreen #mediaTools[hidden],
+#editorScreen .tools #mediaTools,
+#editorScreen .tools section:first-of-type#mediaTools{
+  display:none!important;
+  visibility:hidden!important;
+  height:0!important;
+  min-height:0!important;
+  max-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+}
+#editorScreen input[type="file"]{
+  display:none!important;
+  visibility:hidden!important;
+  position:fixed!important;
+  width:1px!important;
+  height:1px!important;
+  opacity:0!important;
+  pointer-events:none!important;
+}
+@media(max-width:760px){
+  #editorScreen .workspace{min-height:0!important;overflow:hidden!important}
+  #editorScreen .preview-panel,#editorScreen .timeline{min-height:0!important}
+  #editorScreen .tools:not(.tool-panel-open){display:none!important}
+  #editorScreen .tools.tool-panel-open{display:block!important;max-height:34vh!important;overflow:auto!important}
+  #editorScreen .tools.tool-panel-open #mediaTools{display:none!important}
+}
