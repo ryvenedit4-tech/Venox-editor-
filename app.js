@@ -298,10 +298,7 @@ function openToolPanel(id){
  if(!panel)return;
  document.querySelectorAll('.editor-screen .tools section').forEach(section=>section.classList.toggle('tool-active',section===panel));
  document.querySelectorAll('.editor-screen .editor-dock button').forEach(button=>button.classList.toggle('dock-active',({dockLibrary:'mediaTools',dockAdd:'mediaTools',dockText:'textTools',dockMotion:'motionTools',dockAdjust:'adjustTools'}[button.id]||'')===id));
- // On phones, move down to the selected tool area so editing happens below the timeline.
- if(window.matchMedia('(max-width:760px)').matches){
-   requestAnimationFrame(()=>panel.scrollIntoView({behavior:'smooth',block:'nearest'}));
- }
+ // Keep the mobile editor in place: changing tool panels never scrolls the page vertically.
 }
 openToolPanel('mediaTools');
 document.getElementById('dockAdd').addEventListener('click',()=>{openToolPanel('mediaTools');document.getElementById('videoInput2').click()});
