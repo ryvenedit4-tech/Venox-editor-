@@ -122,6 +122,16 @@ function saveMotionAtPlayhead(){
 ['motionZoom','motionX'].forEach(id=>$(id).oninput=()=>{const p=currentClipOffset();if(!p)return;const m={zoom:+$('motionZoom').value,x:+$('motionX').value};p.q.motion=m;saveMotionAtPlayhead();$('motionZoomVal').textContent=m.zoom+'%';$('motionXVal').textContent=m.x;draw()});
 $('addKeyframe').onclick=()=>{const p=currentClipOffset();if(!p){showHomeNotice('Import and select a video clip first.');return}saveMotionAtPlayhead();syncMotionControls();draw();if(navigator.vibrate)navigator.vibrate(12)};
 $('clearKeyframes').onclick=()=>{const p=currentClipOffset();if(!p)return;p.q.keyframes=[];p.q.motion={zoom:100,x:0};$('motionZoom').value=100;$('motionX').value=0;syncMotionControls();draw()};
+function jumpKeyframe(direction){
+ const p=currentClipOffset();if(!p)return;
+ const keys=(p.q.keyframes||[]).slice().sort((a,b)=>a.t-b.t);if(!keys.length)return;
+ let target=direction<0?keys.filter(k=>k.t<p.t-.06).pop():keys.find(k=>k.t>p.t+.06);
+ if(!target)target=direction<0?keys[0]:keys[keys.length-1];
+ const base=clips.slice(0,selected).reduce((n,q)=>n+q.end-q.start,0);
+ playhead=base+target.t;stop();loadAt(playhead);syncMotionControls();draw();
+}
+$('prevKeyframe').onclick=()=>jumpKeyframe(-1);
+$('nextKeyframe').onclick=()=>jumpKeyframe(1);
 $('play').onclick=()=>{if(!clips.length)return;if(playing){stop();return}if(playhead>=total())playhead=0;loadAt(playhead);playing=true;last=performance.now();$('play').textContent='Ⅱ';if(audio){audio.currentTime=playhead;audio.play().catch(()=>{})}v.play().catch(()=>{});tick()};
 $('restart').onclick=()=>{stop();playhead=0;if(clips.length)loadAt(0);draw()};$('setStart').onclick=()=>{let p=at(playhead);if(p){let q=clips[p.i];q.start=Math.min(q.end-.08,q.start+p.offset);render();loadAt(playhead)}};$('setEnd').onclick=()=>{let p=at(playhead);if(p){let q=clips[p.i];q.end=Math.max(q.start+.08,q.start+p.offset);render()}};
 $('seek').oninput=e=>{playhead=total()*(+e.target.value/1000);if(clips.length)loadAt(playhead);draw()};
