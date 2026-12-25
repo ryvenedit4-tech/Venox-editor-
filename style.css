@@ -448,3 +448,20 @@ body.calm-mode *,body.calm-mode *:before,body.calm-mode *:after{scroll-behavior:
  .editor-screen .controls{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
  .editor-screen .editor-dock{position:fixed!important;bottom:0!important;left:0!important;right:0!important;z-index:100!important}
 }
+
+
+/* VENOX motion editor: visible keyframe lane and touch-first controls */
+.editor-screen .keyframe-track{position:relative;display:block;min-width:100%;height:34px;margin:2px 0 8px;border-radius:7px;background:linear-gradient(180deg,#211b36,#171b29);border:1px solid #39334f;overflow:visible}
+.editor-screen .keyframe-track:empty:after{content:"Add keyframes in Motion";position:absolute;left:10px;top:8px;color:#818ba0;font-size:10px}
+.editor-screen .keyframe-marker{position:absolute;top:4px;width:26px;height:26px;margin-left:-13px;padding:0;border:0;background:transparent;color:#b899ff;font-size:19px;line-height:26px;touch-action:manipulation;z-index:3}
+.editor-screen .keyframe-marker.current{color:#fff;text-shadow:0 0 10px #a77aff;transform:scale(1.2)}
+.editor-screen .motion-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin:12px 0!important}
+.editor-screen .motion-actions button{min-height:46px!important;touch-action:manipulation!important}
+.editor-screen #addKeyframe{background:linear-gradient(135deg,#9b75ff,#6948c8)!important;color:#fff!important}
+.editor-screen #splitClip.split-success{background:#1d9e79!important;color:white!important}
+@media(max-width:760px){
+ .editor-screen .keyframe-track{height:42px!important;margin:4px 0 10px!important}
+ .editor-screen .keyframe-marker{width:34px!important;height:34px!important;line-height:34px!important;font-size:22px!important;margin-left:-17px!important}
+ .editor-screen .motion-actions button{min-height:50px!important;font-size:13px!important}
+ .editor-screen #videoClip .clip-item .trim-handle{width:30px!important;min-width:30px!important}
+}
