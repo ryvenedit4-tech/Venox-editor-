@@ -55,7 +55,7 @@ function renderKeyframeTrack(){
    marker.onclick=()=>{stop();selected=i;playhead=offset+key.t;loadAt(playhead);render();draw()};
    track.appendChild(marker);
   });
-  offset+=q.end-q.start; width+=w;
+  offset+=w; width+=w;
  });
  track.style.width=Math.max(width,$('timelineScroll').clientWidth-24)+'px';
 }
@@ -100,7 +100,7 @@ $('audioInput').onchange=e=>{let f=e.target.files[0];if(!f)return;if(audioUrl)UR
 function stop(){playing=false;cancelAnimationFrame(raf);v.pause();if(audio)audio.pause();$('play').textContent='▶'}
 function tick(){if(!playing)return;let now=performance.now();playhead+=(now-last)/1000;last=now;draw();if(playhead>=total()){playhead=total();stop();loadAt(Math.max(0,playhead-.01));draw();return}let p=at(playhead);if(p){let q=clips[p.i];if(v.dataset.clip!==String(q.id))loadAt(playhead);else{let target=q.start+p.offset;v.playbackRate=q.speed||+$('clipSpeed').value||1;if(v.paused)v.play().catch(()=>{});if(Math.abs(v.currentTime-target)>.5)v.currentTime=target;draw()}}if(audio&&Math.abs(audio.currentTime-playhead)>.7)audio.currentTime=playhead;raf=requestAnimationFrame(tick)}
 function currentClipOffset(){const p=at(playhead);return p?{q:clips[p.i],t:p.offset}:null}
-function syncMotionControls(){const p=currentClipOffset();if(!p)return;const q=p.q,keys=q.keyframes||[];const k=keys.find(z=>Math.abs(z.t-p.t)<.06);const m=k||q.motion||{zoom:100,x:0};$('motionZoom').value=Math.round(m.zoom);$('motionX').value=Math.round(m.x);$('motionZoomVal').textContent=Math.round(m.zoom)+'%';$('motionXVal').textContent=Math.round(m.x);$('keyframeStatus').textContent=keys.length?keys.length+' keyframe(s) · '+fmt(p.t):'No keyframes yet'}
+function syncMotionControls(){const p=currentClipOffset();if(!p)return;const q=p.q,keys=q.keyframes||[];const k=keys.find(z=>Math.abs(z.t-p.t)<.06);const m=motionAt(q,p.t);$('motionZoom').value=Math.round(m.zoom);$('motionX').value=Math.round(m.x);$('motionZoomVal').textContent=Math.round(m.zoom)+'%';$('motionXVal').textContent=Math.round(m.x);$('keyframeStatus').textContent=keys.length?keys.length+' keyframe(s) · '+fmt(p.t):'No keyframes yet'}
 function motionAt(q,t){
  const keys=(q.keyframes||[]).slice().sort((a,b)=>a.t-b.t);
  if(!keys.length)return q.motion||{zoom:100,x:0};
