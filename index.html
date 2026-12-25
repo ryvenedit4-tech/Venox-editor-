@@ -7,8 +7,16 @@
   <main class="home-content">
     <section class="hero-card"><div class="hero-shade"></div><div class="hero-copy"><span class="eyebrow">WILLKOMMEN BEI VENOX</span><h1>Mach aus Ideen<br>deine Realität.</h1><p>Professionelles Editing. Direkt in deiner Tasche.</p><button class="new-project primary" type="button">＋ Neues Projekt</button></div><div class="hero-orbit" aria-hidden="true"><span>V</span></div></section>
     <section class="home-tiles"><button class="home-tile ai-tile" type="button" id="aiTile"><span class="tile-icon">✦</span><strong>AI Lab</strong><small>Kreative Tools für deine Videos.</small><span class="tile-arrow">›</span></button><button class="home-tile projects-tile" type="button" id="projectsTile"><span class="tile-icon">▱</span><strong>Projekte</strong><small>Deine Videoprojekte verwalten.</small><span class="tile-arrow">›</span></button></section>
-    <section class="recent-section"><div class="section-title"><h2>Deine Projekte</h2><span class="see-all">ZULETZT</span></div><button class="empty-project" type="button" id="emptyProject"><span class="empty-plus">＋</span><span><b>Noch kein Projekt geöffnet</b><small>Starte ein neues Projekt und importiere deine Clips.</small></span><span class="tile-arrow">›</span></button></section>
+    <section class="recent-section"><div class="section-title"><h2>Deine Projekte</h2><span class="see-all">ZULETZT</span></div><button class="empty-project" type="button" id="emptyProject"><span class="empty-plus">＋</span><span><b>Meine Videos öffnen</b><small>Videos vom Handy auswählen und bearbeiten.</small></span><span class="tile-arrow">›</span></button></section>
     <section class="home-bottom-promo"><div><span class="eyebrow">DEIN WORKFLOW</span><h2>Alles beginnt mit einer Idee.</h2><p>Schneide Clips, füge Musik hinzu und gestalte deinen eigenen Look.</p></div><span class="promo-mark">V</span></section>
+  </main>
+  <main id="projectsView" class="projects-view" hidden>
+    <div class="projects-heading"><button id="projectsBack" class="profile-back" type="button">‹ Zurück</button><div><span class="eyebrow">DEINE MEDIATHEK</span><h1>Meine Videos</h1></div></div>
+    <section class="projects-welcome"><div><span class="eyebrow">DEIN KREATIVER ARCHIV</span><h2>Deine Clips an einem Ort.</h2><p>Wähle Videos von deinem Handy aus. Tippe danach auf einen Clip, um ihn direkt im Editor zu öffnen.</p></div><span class="projects-art">▧</span></section>
+    <label class="projects-import primary">＋ Videos vom Handy auswählen<input id="galleryInput" type="file" accept="video/*" multiple></label>
+    <div class="projects-list-heading"><h2>Ausgewählte Videos</h2><span id="galleryCount">0 VIDEOS</span></div>
+    <div id="galleryList" class="gallery-list"><div class="gallery-empty"><span>▧</span><b>Noch keine Videos ausgewählt</b><small>Tippe oben und wähle Videos aus deiner Galerie oder deinen Dateien.</small></div></div>
+    <p class="gallery-note">Android zeigt dir beim Auswählen deine verfügbaren Videos. Aus Datenschutzgründen kann eine Website nicht ungefragt deine gesamte Galerie durchsuchen.</p>
   </main>
   <main id="profileView" class="profile-view" hidden>
     <div class="profile-heading"><button id="profileBack" class="profile-back" type="button">‹ Zurück</button><span class="eyebrow">DEIN VENOX SPACE</span></div>
