@@ -147,7 +147,7 @@ $('splitClip').onclick=()=>{
  setTimeout(()=>{btn.textContent='✂ Split';btn.classList.remove('split-success')},2200);
 };
 $('deleteClip').onclick=()=>{if(!clips[selected])return;let before=clips.slice(0,selected).reduce((n,q)=>n+q.end-q.start,0);let q=clips.splice(selected,1)[0];if(!clips.some(other=>other.url===q.url))URL.revokeObjectURL(q.url);selected=Math.min(selected,clips.length-1);playhead=Math.min(before,total());if(clips.length)loadAt(playhead);else{stop();v.removeAttribute('src');v.load();$('empty').style.display='block';c.style.display='none'}render()};
-$('duplicateClip').onclick=()=>{const q=clips[selected];if(!q)return;const copy={...q,id:++serial,name:q.name+' copy'};clips.splice(selected+1,0,copy);selected++;playhead=clips.slice(0,selected).reduce((n,z)=>n+z.end-z.start,0);render();loadAt(playhead)};$('timelineZoom').oninput=e=>{const width=+e.target.value;document.documentElement.style.setProperty('--venox-clip-width',width+'px');$('timelineZoomValue').textContent=(width/128).toFixed(1)+'×'};$('clipSpeed').onchange=e=>{v.playbackRate=+e.target.value;const q=clips[selected];if(q)q.speed=+e.target.value};
+$('duplicateClip').onclick=()=>{const q=clips[selected];if(!q)return;const copy={...q,id:++serial,name:q.name+' copy'};clips.splice(selected+1,0,copy);selected++;playhead=clips.slice(0,selected).reduce((n,z)=>n+z.end-z.start,0);render();loadAt(playhead)};$('timelineZoom').oninput=e=>{const width=+e.target.value;document.documentElement.style.setProperty('--venox-clip-width',width+'px');document.querySelectorAll('#videoClip .clip-item').forEach(tile=>{tile.style.flexBasis=width+'px';tile.style.width=width+'px';tile.style.minWidth=width+'px'});$('timelineZoomValue').textContent=(width/128).toFixed(1)+'×'};$('clipSpeed').onchange=e=>{v.playbackRate=+e.target.value;const q=clips[selected];if(q)q.speed=+e.target.value};
 $('moveLeft').onclick=()=>move(-1);$('moveRight').onclick=()=>move(1);function move(dir){let j=selected+dir;if(j<0||j>=clips.length)return;[clips[selected],clips[j]]=[clips[j],clips[selected]];selected=j;playhead=clips.slice(0,j).reduce((n,q)=>n+q.end-q.start,0);render();loadAt(playhead)}
 $('applyClipRange').onclick=()=>{let q=clips[selected];if(!q)return;let s=Math.max(0,+$('clipRangeStart').value||0),e=Math.min(q.duration,+$('clipRangeEnd').value||q.duration);if(e-s<.08){alert('Clip range must be at least 0.08 seconds.');return}q.start=s;q.end=e;render();loadAt(clips.slice(0,selected).reduce((n,z)=>n+z.end-z.start,0))};
 ['brightness','contrast','saturation','blur'].forEach(k=>$(k).oninput=()=>{$(k+'Val').textContent=$(k).value+(k==='blur'?'px':'%');draw()});$('overlay').oninput=draw;$('size').oninput=()=>{$('sizeVal').textContent=$('size').value;draw()};$('volume').oninput=()=>{v.volume=+$('volume').value/100;if(audio)audio.volume=v.volume;$('volumeVal').textContent=$('volume').value+'%'};$('reset').onclick=()=>{['brightness','contrast','saturation','blur'].forEach(k=>{$(k).value=k==='blur'?0:100;$(k+'Val').textContent=$(k).value+(k==='blur'?'px':'%')});draw()};
@@ -206,8 +206,10 @@ function openToolPanel(id){
  const panel=document.getElementById(id);
  if(!panel)return;
  document.querySelectorAll('.editor-screen .tools section').forEach(section=>section.classList.toggle('tool-active',section===panel));
- panel.scrollIntoView({behavior:'smooth',block:'start'});
+ document.querySelectorAll('.editor-screen .editor-dock button').forEach(button=>button.classList.toggle('dock-active',({dockLibrary:'mediaTools',dockAdd:'mediaTools',dockText:'textTools',dockMotion:'motionTools',dockAdjust:'adjustTools'}[button.id]||'')===id));
+ if(matchMedia('(max-width:760px)').matches)panel.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
+openToolPanel('mediaTools');
 document.getElementById('dockAdd').addEventListener('click',()=>{openToolPanel('mediaTools');document.getElementById('videoInput2').click()});
 document.getElementById('dockAI').addEventListener('click',()=>showHomeNotice('AI tools are coming in a future update.'));
 document.getElementById('dockLibrary').addEventListener('click',()=>{openToolPanel('mediaTools');document.getElementById('videoInput2').click()});
