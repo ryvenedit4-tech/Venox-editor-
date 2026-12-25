@@ -1266,3 +1266,22 @@ body #homeScreen .nav-item.active{color:#8dffb4!important}
   transition-duration:.01ms!important;
  }
 }
+
+
+/* VENOX phone preview: the video is the canvas source, never a second flex item. */
+@media(max-width:760px){
+ #editorScreen .stage video{display:none!important}
+ #editorScreen .stage canvas{
+  display:block!important;
+  flex:0 0 100%!important;
+  width:100%!important;height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+ }
+ #editorScreen #timelinePlayhead{
+  width:64px!important;margin-left:-32px!important;
+  pointer-events:auto!important;touch-action:none!important;
+ }
+ #editorScreen #timelinePlayhead::before{left:30px!important;width:4px!important}
+ #editorScreen #timelinePlayhead span{left:32px!important}
+}
