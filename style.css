@@ -1334,3 +1334,46 @@ body #homeScreen .nav-item.active{color:#8dffb4!important}
 .editor-screen .keyframe-track{background:repeating-linear-gradient(90deg,#10251a 0,#10251a 39px,#254a35 40px)!important;border-color:#315c42!important}
 .editor-screen .keyframe-marker{color:#ffd76b!important;text-shadow:0 1px 3px #000!important}
 @media(max-width:760px){.editor-screen .timeline-scroll{min-height:0!important;padding:42px 12px 12px!important}.editor-screen .timeline-ruler{left:12px!important}.editor-screen .timeline-playhead{top:34px!important}.editor-screen .timeline-playhead span{font-size:11px!important}.editor-screen #videoClip .clip-item{height:78px!important;min-width:108px!important}}
+
+
+/* VENOX Studio: CapCut-inspired editing workspace polish */
+:root{--bg:#070b09;--panel:#101713;--panel2:#17221b;--line:#263b2d;--muted:#91a99a;--accent:#36e58d;--mint:#54efa4}
+body{background:#070b09;color:#f2fff7}
+.editor-screen .topbar{background:#0b120e;border-color:#1d3024}
+.editor-screen .primary{background:linear-gradient(135deg,#55f0a2,#16b86d);color:#032011;border:1px solid #9dffca;box-shadow:0 4px 18px #25d98224}
+.editor-screen .panel{background:linear-gradient(180deg,#121b15,#0e1511);border:1px solid #263d2e;border-radius:13px;box-shadow:0 8px 26px #0005}
+.editor-screen .heading{color:#d7f4e1;border-color:#203629}
+.editor-screen .heading span{color:#5ceaa0}
+.editor-screen .stage{background:#020604}
+.editor-screen .empty-mark{background:#123d29;color:#7affb5}
+.editor-screen .transport{background:#101a14}
+.editor-screen .transport button,.editor-screen .ghost,.editor-screen .timeline-actions button{background:#18271e;color:#e7fff0;border:1px solid #31523c;border-radius:9px}
+.editor-screen .transport .play-main{background:#45e994;color:#052313;border-color:#9bffc6}
+.editor-screen .timeline-zoom{color:#a9c5b2}
+.editor-screen .timeline-zoom input{accent-color:#42e994}
+.editor-screen .clip-item{background:linear-gradient(145deg,#17663f,#0e3926);border:1px solid #49d88a;color:#f0fff6}
+.editor-screen .clip-item.active{outline:2px solid #aaffcf;box-shadow:0 0 0 3px #37e88a35}
+.editor-screen .clip-item small{color:#c7ffdc}
+.editor-screen .clip-quick-tools{background:#101a14;border-top:1px solid #284333}
+.editor-screen .clip-quick-heading{color:#eafff1}
+.editor-screen .clip-tool-tabs .clip-tab{background:#14251b;border-color:#31543d;color:#b9d8c3}
+.editor-screen .clip-tool-tabs .clip-tab.active{background:linear-gradient(120deg,#a4ffc5,#35e783);color:#03200e;border-color:#c3ffda}
+.editor-screen .clip-tool-page .clip-quick-actions button{background:#17251c!important;border:1px solid #31513a!important;color:#e8fff0!important;border-radius:11px!important}
+.editor-screen .editor-dock{background:#0d1711f5;border-top:1px solid #294331}
+.editor-screen .editor-dock button{color:#9cb7a5}
+.editor-screen .editor-dock button span{color:#c6f2d5}
+.editor-screen .editor-dock button.dock-active,.editor-screen .editor-dock button.dock-active span{color:#62f0a3}
+.editor-screen .editor-dock #dockAdd span{background:#35e58d;color:#042112;box-shadow:0 5px 20px #10d98a44}
+.editor-screen .editor-dock #dockAdd b{color:#61efa4}
+.editor-screen .tools section{background:#101a14;border-color:#263e2e}
+.editor-screen .tools input,.editor-screen .tools select,.editor-screen .tools textarea,.editor-screen .timeline .controls input,.editor-screen .timeline .controls select{background:#0a120d;color:#eafff0;border:1px solid #31513a;border-radius:8px}
+.editor-screen button:focus-visible,.editor-screen input:focus-visible,.editor-screen select:focus-visible{outline:2px solid #65f3a5;outline-offset:2px}
+@media(max-width:760px){
+ #editorScreen.editor-screen .workspace{gap:9px}
+ #editorScreen .preview-panel,#editorScreen .timeline{border-radius:11px}
+ #editorScreen .timeline{box-shadow:0 8px 25px #0006}
+ #editorScreen .timeline-actions{gap:6px;overflow-x:auto;scrollbar-width:none}
+ #editorScreen .timeline-actions button{flex:0 0 auto;min-height:39px;padding:8px 11px}
+ #editorScreen .clip-quick-tools{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+ #editorScreen .editor-dock{height:74px;padding-bottom:calc(7px + env(safe-area-inset-bottom))}
+}
