@@ -191,26 +191,35 @@ if(playheadHandle&&timelineSurface){
  const seekAtClientX=clientX=>{
   const lane=$('videoClip'),tiles=[...lane.querySelectorAll('.clip-item')];
   if(!tiles.length)return;
-  let accumulated=0,chosen=0,offset=0,found=false;
+  let accumulated=0,chosen=0,offset=0;
   for(let i=0;i<tiles.length;i++){
-   const rect=tiles[i].getBoundingClientRect(),duration=clips[i].end-clips[i].start;
+   const rect=tiles[i].getBoundingClientRect();
    if(clientX<=rect.right||i===tiles.length-1){
-    chosen=i;offset=clientX<=rect.left?0:Math.max(0,Math.min(1,(clientX-rect.left)/Math.max(1,rect.width)));
-    found=true;break;
+    chosen=i;offset=Math.max(0,Math.min(1,(clientX-rect.left)/Math.max(1,rect.width)));break;
    }
-   accumulated+=duration;
+   accumulated+=clips[i].end-clips[i].start;
   }
-  if(!found)return;
   selected=chosen;playhead=accumulated+offset*(clips[chosen].end-clips[chosen].start);
   stop();loadAt(playhead);draw();
  };
- playheadHandle.style.pointerEvents='auto';
- playheadHandle.style.touchAction='none';
- playheadHandle.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();draggingHead=true;playheadHandle.setPointerCapture(e.pointerId);seekAtClientX(e.clientX)});
- playheadHandle.addEventListener('pointermove',e=>{if(draggingHead){e.preventDefault();seekAtClientX(e.clientX)}});
+ const startHeadDrag=e=>{
+  if(e.button!==undefined&&e.button!==0)return;
+  const r=playheadHandle.getBoundingClientRect();
+  const center=r.left+r.width/2;
+  if(e.clientX<center-34||e.clientX>center+34)return;
+  if(e.clientY<r.top-8||e.clientY>r.bottom+8)return;
+  e.preventDefault();e.stopPropagation();draggingHead=true;
+  try{timelineSurface.setPointerCapture(e.pointerId)}catch(err){}
+  seekAtClientX(e.clientX);
+ };
+ // Capture on the scroll container so the drag still works if CSS makes the thin line untouchable.
+ timelineSurface.addEventListener('pointerdown',startHeadDrag,true);
+ timelineSurface.addEventListener('pointermove',e=>{if(draggingHead){e.preventDefault();seekAtClientX(e.clientX)}},true);
  const endHeadDrag=()=>{draggingHead=false};
- playheadHandle.addEventListener('pointerup',endHeadDrag);
- playheadHandle.addEventListener('pointercancel',endHeadDrag);
+ timelineSurface.addEventListener('pointerup',endHeadDrag,true);
+ timelineSurface.addEventListener('pointercancel',endHeadDrag,true);
+ playheadHandle.style.setProperty('pointer-events','auto','important');
+ playheadHandle.style.setProperty('touch-action','none','important');
 }
 const rulerScrub=$('timelineRuler');
 if(rulerScrub){
