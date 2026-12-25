@@ -774,3 +774,12 @@ body #homeScreen .nav-item.active{color:#8dffb4!important}
 
 /* Respect hidden state when switching between project and clip toolbars */
 .editor-screen .editor-dock[hidden]{display:none!important}
+
+
+/* Phone-first bottom clip tool ribbon: swipe sideways, keep the page compact */
+@media(max-width:760px){
+ .editor-screen .clip-context-dock{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto!important;overflow-y:hidden!important;gap:6px!important;padding:8px 10px max(8px,env(safe-area-inset-bottom))!important;scrollbar-width:thin!important;-webkit-overflow-scrolling:touch!important;}
+ .editor-screen .clip-context-dock button{flex:0 0 66px!important;width:66px!important;min-width:66px!important;min-height:56px!important;padding:5px 2px!important;}
+ .editor-screen .clip-context-dock button b{font-size:9px!important;white-space:normal!important;text-align:center!important;line-height:1.05!important;}
+ .editor-screen .clip-quick-tools{display:none!important}
+}
