@@ -1299,3 +1299,22 @@ body #homeScreen .nav-item.active{color:#8dffb4!important}
 #motionTools .curve-preview[data-curve="easeInOut"] span{background:linear-gradient(135deg,transparent 48%,#42e59a 49%,#42e59a 52%,transparent 53%)}
 #motionTools .curve-preview[data-curve="hold"] span{background:linear-gradient(90deg,#42e59a 0 49%,transparent 50%)}
 @media(max-width:600px){#motionTools .curve-control{align-items:flex-start;flex-direction:column}#motionTools #motionCurve{width:100%}}
+
+
+/* VENOX timeline clarity + single preview source */
+@media(max-width:760px){
+ #editorScreen .stage video{display:none!important;flex:none!important;width:0!important;height:0!important}
+ #editorScreen .stage canvas{display:block!important;flex:0 0 100%!important;width:100%!important;height:100%!important;max-width:100%!important;object-fit:contain!important;object-position:center!important}
+ #editorScreen .timeline-scroll{padding:42px 12px 14px!important;overflow-x:auto!important;overflow-y:auto!important;scrollbar-width:thin}
+ #editorScreen .timeline-ruler{top:7px!important;left:12px!important;right:auto!important;height:28px!important;min-width:100%!important;width:max-content!important;display:block!important;border-top:1px solid #477b5c!important;border-bottom:1px solid #477b5c!important;background:repeating-linear-gradient(90deg,transparent 0,transparent 39px,#315640 40px)!important}
+ #editorScreen .timeline-ruler span{top:5px!important;transform:translateX(-50%)!important;font-size:10px!important;color:#d4f5df!important;background:#102719!important;padding:2px 4px!important;border-radius:4px!important}
+ #editorScreen #videoClip{gap:3px!important;padding:8px 0 10px!important}
+ #editorScreen #videoClip .clip-item{height:68px!important;min-height:68px!important;border:2px solid #75e6a3!important;border-radius:7px!important;background-color:#126b3e!important;background-image:linear-gradient(0deg,#041c10bb,#041c1000)!important;background-size:100% 100%!important;box-shadow:inset 0 0 0 1px #e1ffed55!important}
+ #editorScreen #videoClip .clip-item.active{outline:3px solid #eafff0!important;outline-offset:1px!important;box-shadow:0 0 0 4px #35e58b44!important}
+ #editorScreen #videoClip .clip-item b,#editorScreen #videoClip .clip-item span,#editorScreen #videoClip .clip-item small{position:relative;z-index:2;max-width:calc(100% - 28px);background:#061b10dd!important;color:#f0fff5!important;border:1px solid #b2ffd055!important;border-radius:4px!important;padding:2px 4px!important}
+ #editorScreen .timeline-playhead{top:32px!important;bottom:0!important;width:42px!important;margin-left:-21px!important;background:transparent!important;z-index:70!important;pointer-events:auto!important;touch-action:none!important}
+ #editorScreen .timeline-playhead:before{left:19px!important;top:0!important;bottom:0!important;height:auto!important;width:4px!important;clip-path:none!important;background:#4affae!important;box-shadow:0 0 0 2px #4affae33,0 0 14px #4affae!important;border-radius:4px!important}
+ #editorScreen .timeline-playhead span{top:-29px!important;left:21px!important;transform:translateX(-50%)!important;background:#1a9c62!important;color:#fff!important;padding:4px 7px!important;border-radius:6px!important;font-size:11px!important;white-space:nowrap!important}
+ #editorScreen .keyframe-track{height:44px!important;background:repeating-linear-gradient(90deg,#0d2417 0,#0d2417 39px,#244c34 40px)!important;border:1px solid #39784e!important}
+ #editorScreen .keyframe-marker{z-index:5!important;color:#fff!important;text-shadow:0 0 8px #48f3a2!important}
+}
