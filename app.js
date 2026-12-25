@@ -78,6 +78,20 @@ function updateClipContextDock(){
  base.hidden=hasSelectedClip;
  dock.hidden=!hasSelectedClip;
 }
+/* Tapping empty editor space exits clip mode and restores the normal Media/Text/Audio dock. */
+if(!document.getElementById('editorScreen').dataset.emptyTapReset){
+ const editor=document.getElementById('editorScreen');
+ editor.dataset.emptyTapReset='1';
+ editor.addEventListener('click',e=>{
+  if(e.target.closest('button,a,input,select,textarea,label,.clip-item,.trim-handle,.tools,.editor-dock,.clip-context-dock'))return;
+  if(!clipToolMode)return;
+  clipToolMode=false;
+  closeToolPanel();
+  setDockActive('');
+  updateClipContextDock();
+ },true);
+}
+
 $('ctxSplit')?.addEventListener('click',()=>$('quickSplit').click());
 $('ctxTrim')?.addEventListener('click',()=>$('quickTrim').click());
 $('ctxSpeed')?.addEventListener('click',()=>{document.querySelector('[data-clip-tab="speed"]')?.click();$('quickSpeed')?.focus({preventScroll:true})});
