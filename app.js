@@ -41,9 +41,9 @@ function openEditor(){homeScreen.hidden=true;editorScreen.hidden=false;window.sc
 function backToHome(){stop();editorScreen.hidden=true;homeScreen.hidden=false;window.scrollTo(0,0)}
 document.querySelectorAll('.new-project').forEach(button=>button.addEventListener('click',openEditor));
 document.getElementById('backHome').addEventListener('click',backToHome);
-document.getElementById('emptyProject').addEventListener('click',openEditor);
-document.getElementById('projectsTile').addEventListener('click',()=>showHomeNotice('Deine Projektübersicht wird als nächster Schritt ergänzt.'));
-document.getElementById('navProjects').addEventListener('click',()=>showHomeNotice('Deine Projektübersicht wird als nächster Schritt ergänzt.'));
+document.getElementById('emptyProject').addEventListener('click',openProjects);
+document.getElementById('projectsTile').addEventListener('click',openProjects);
+document.getElementById('navProjects').addEventListener('click',openProjects);
 document.getElementById('aiTile').addEventListener('click',()=>showHomeNotice('AI Lab ist noch in Entwicklung.'));
 document.getElementById('navPresets').addEventListener('click',()=>showHomeNotice('Presets sind noch in Entwicklung.'));
 
@@ -64,4 +64,18 @@ document.getElementById('profileBack').addEventListener('click',closeProfile);
 document.getElementById('saveProfile').addEventListener('click',()=>{const data={name:profileName.value.trim().slice(0,24),bio:profileBio.value.trim().slice(0,100)};try{localStorage.setItem('venox-profile',JSON.stringify(data));updateProfileUI();document.getElementById('profileSaveNote').textContent='Gespeichert ♡ Deine Angaben bleiben auf diesem Gerät.'}catch(e){document.getElementById('profileSaveNote').textContent='Speichern ist in diesem Browser nicht verfügbar.'}});
 document.getElementById('calmMode').addEventListener('change',e=>{try{localStorage.setItem('venox-calm-mode',e.target.checked?'1':'0')}catch(err){}document.body.classList.toggle('calm-mode',e.target.checked)});
 
-document.getElementById('navHome').addEventListener('click',()=>{if(!profileView.hidden)closeProfile();else backToHome()});
+
+const projectsView=document.getElementById('projectsView');
+const galleryInput=document.getElementById('galleryInput');
+const galleryList=document.getElementById('galleryList');
+const galleryCount=document.getElementById('galleryCount');
+let galleryFiles=[];
+let galleryUrls=[];
+function openProjects(){homeContent.hidden=true;profileView.hidden=true;projectsView.hidden=false;document.querySelectorAll('.nav-item').forEach(el=>el.classList.toggle('active',el.id==='navProjects'));window.scrollTo(0,0)}
+function closeProjects(){projectsView.hidden=true;homeContent.hidden=false;document.querySelectorAll('.nav-item').forEach(el=>el.classList.toggle('active',el.id==='navHome'));window.scrollTo(0,0)}
+document.getElementById('projectsBack').addEventListener('click',closeProjects);
+galleryInput.addEventListener('change',()=>{galleryUrls.forEach(url=>URL.revokeObjectURL(url));galleryUrls=[];galleryFiles=Array.from(galleryInput.files||[]).filter(file=>file.type.startsWith('video/'));renderGallery()});
+function renderGallery(){galleryList.innerHTML='';galleryCount.textContent=galleryFiles.length+' VIDEOS';if(!galleryFiles.length){galleryList.innerHTML='<div class="gallery-empty"><span>▧</span><b>Noch keine Videos ausgewählt</b><small>Tippe oben und wähle Videos aus deiner Galerie oder deinen Dateien.</small></div>';return}
+galleryFiles.forEach((file,index)=>{const url=URL.createObjectURL(file);galleryUrls.push(url);const card=document.createElement('button');card.type='button';card.className='gallery-card';const thumb=document.createElement('div');thumb.className='gallery-thumb';thumb.textContent='▶';const meta=document.createElement('div');meta.className='gallery-meta';const name=document.createElement('b');name.textContent=file.name;const info=document.createElement('small');info.textContent=(file.size/1048576).toFixed(1)+' MB · '+(file.type||'Video');meta.append(name,info);card.append(thumb,meta);const probe=document.createElement('video');probe.muted=true;probe.preload='metadata';probe.src=url;probe.onloadedmetadata=()=>{try{probe.currentTime=Math.min(.25,Math.max(0,probe.duration-.1))}catch(e){}};probe.onseeked=()=>{try{const canvas=document.createElement('canvas');canvas.width=240;canvas.height=135;canvas.getContext('2d').drawImage(probe,0,0,240,135);thumb.style.backgroundImage='url('+canvas.toDataURL('image/jpeg',.65)+')';thumb.textContent=''}catch(e){}};card.addEventListener('click',()=>{const fileToOpen=galleryFiles[index];homeScreen.hidden=true;projectsView.hidden=true;editorScreen.hidden=false;window.scrollTo(0,0);importVideos([fileToOpen]);});galleryList.appendChild(card)})}
+document.getElementById('navHome').addEventListener('click',()=>{if(!profileView.hidden)closeProfile();else if(!projectsView.hidden)closeProjects();else backToHome()});
+
