@@ -214,5 +214,5 @@ document.getElementById('dockLibrary').addEventListener('click',()=>{openToolPan
 document.getElementById('restartAlt').addEventListener('click',()=>document.getElementById('restart').click());
 document.getElementById('dockText').addEventListener('click',()=>{openToolPanel('textTools');document.getElementById('overlay').focus({preventScroll:true})});
 document.getElementById('dockMotion').addEventListener('click',()=>{openToolPanel('motionTools');const p=document.getElementById('motionZoom');if(p)p.focus({preventScroll:true});});
-document.getElementById('dockAdjust').addEventListener('click',()=>openToolPanel(document.getElementById('brightness').closest('section').id));
+document.getElementById('dockAdjust').addEventListener('click',()=>openToolPanel('adjustTools'));
 document.getElementById('dockExport').addEventListener('click',()=>document.getElementById('exportBtn').click());
